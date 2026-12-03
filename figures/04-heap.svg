@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="720" viewBox="0 0 1120 720">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">堆与优先队列 Heap</text>
+<text x="16.0" y="710.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">例子是编的 7 个数；右侧树和数组由本脚本建堆得到。</text>
+<text x="16.0" y="54.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="bold">数组存的完全二叉树，父亲总比两个孩子小（小顶堆）</text>
+<text x="16.0" y="79.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#2563eb" text-anchor="start" font-weight="bold">核心思想</text>
+<rect x="16.0" y="85.0" width="350.0" height="68.4" rx="7" fill="#e0ecff" stroke="#2563eb" stroke-width="1" opacity="1"/>
+<text x="27.0" y="102.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">不要求整体有序，只要求&quot;父 ≤ 子&quot;。于是最小值永远在</text>
+<text x="27.0" y="120.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">下标 0，取最小 O(1)；插入、删除时只沿一条从根到叶</text>
+<text x="27.0" y="138.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">的路径调整，O(log n)。</text>
+<text x="16.0" y="176.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="start" font-weight="bold">步骤</text>
+<circle cx="26.0" cy="193.4" r="9" fill="#2563eb" stroke="none" stroke-width="1.4"/>
+<text x="26.0" y="197.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">1</text>
+<text x="42.0" y="197.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">下标 i 的孩子是 2i+1、2i+2，父亲是 (i−1)//2，不</text>
+<text x="42.0" y="215.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">用指针</text>
+<circle cx="26.0" cy="235.4" r="9" fill="#2563eb" stroke="none" stroke-width="1.4"/>
+<text x="26.0" y="239.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">2</text>
+<text x="42.0" y="239.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">插入（push）：放到数组末尾，比父亲小就往上换（上</text>
+<text x="42.0" y="257.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">浮）</text>
+<circle cx="26.0" cy="277.4" r="9" fill="#2563eb" stroke="none" stroke-width="1.4"/>
+<text x="26.0" y="281.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">3</text>
+<text x="42.0" y="281.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">删除堆顶（pop）：把最后一个挪到根，比孩子大就和较</text>
+<text x="42.0" y="299.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">小的孩子换（下沉）</text>
+<circle cx="26.0" cy="319.4" r="9" fill="#2563eb" stroke="none" stroke-width="1.4"/>
+<text x="26.0" y="323.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">4</text>
+<text x="42.0" y="323.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">建堆：从最后一个非叶子 n//2−1 往前，每个都下沉一</text>
+<text x="42.0" y="341.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">次</text>
+<text x="16.0" y="369.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#6b7280" text-anchor="start" font-weight="bold">公式 / 伪代码</text>
+<rect x="16.0" y="375.4" width="350.0" height="107.8" rx="7" fill="#f3f4f6" stroke="#6b7280" stroke-width="1" opacity="1"/>
+<text x="27.0" y="392.9" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">push(x): a.append(x); sift_up(len(a)-1)</text>
+<text x="27.0" y="411.6" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">pop():   top = a[0]; a[0] = a.pop()</text>
+<text x="27.0" y="430.4" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">         sift_down(0); return top</text>
+<text x="27.0" y="449.1" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">heapify: for i in n//2-1 .. 0: sift_down(i)</text>
+<text x="27.0" y="467.9" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">Python:  heapq.heappush / heappop</text>
+<text x="16.0" y="506.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#16a34a" text-anchor="start" font-weight="bold">复杂度</text>
+<rect x="16.0" y="512.1" width="350.0" height="68.4" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1" opacity="1"/>
+<text x="27.0" y="529.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">push / pop O(log n)，看堆顶 O(1)，建堆 O(n)（</text>
+<text x="27.0" y="547.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">不是 n log n：大部分节点在底层，下沉距离很短）。</text>
+<text x="27.0" y="565.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">堆排序 O(n log n)、原地、不稳定。</text>
+<text x="16.0" y="603.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#dc2626" text-anchor="start" font-weight="bold">易错点</text>
+<rect x="16.0" y="609.5" width="350.0" height="68.4" rx="7" fill="#fee2e2" stroke="#dc2626" stroke-width="1" opacity="1"/>
+<text x="27.0" y="627.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">下沉要和&quot;较小的那个孩子&quot;换，换成较大的就破坏了堆。</text>
+<text x="27.0" y="645.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">Python 的 heapq 只有小顶堆，要大顶堆就存相反数。</text>
+<text x="27.0" y="663.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">Top-K 问题用大小为 K 的堆，O(n log K)。</text>
+<line x1="370.0" y1="66.0" x2="370.0" y2="690.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="388.0" y="78.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="start" font-weight="bold">建堆（heapify）：同一个数组，前后对比</text>
+<line x1="544.1" y1="163.0" x2="496.9" y2="207.0" stroke="#9ca3af" stroke-width="1.6"/>
+<line x1="571.9" y1="163.0" x2="619.1" y2="207.0" stroke="#9ca3af" stroke-width="1.6"/>
+<line x1="474.0" y1="236.7" x2="454.5" y2="273.3" stroke="#9ca3af" stroke-width="1.6"/>
+<line x1="492.0" y1="236.7" x2="511.5" y2="273.3" stroke="#9ca3af" stroke-width="1.6"/>
+<line x1="624.0" y1="236.7" x2="604.5" y2="273.3" stroke="#9ca3af" stroke-width="1.6"/>
+<line x1="642.0" y1="236.7" x2="661.5" y2="273.3" stroke="#9ca3af" stroke-width="1.6"/>
+<circle cx="558.0" cy="150.0" r="19" fill="#ffffff" stroke="#9ca3af" stroke-width="1.6"/>
+<text x="558.0" y="154.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">9</text>
+<text x="580.0" y="172.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#6b7280" text-anchor="start" font-weight="normal">[0]</text>
+<circle cx="483.0" cy="220.0" r="19" fill="#ffffff" stroke="#9ca3af" stroke-width="1.6"/>
+<text x="483.0" y="224.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">4</text>
+<text x="505.0" y="242.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#6b7280" text-anchor="start" font-weight="normal">[1]</text>
+<circle cx="633.0" cy="220.0" r="19" fill="#ffffff" stroke="#9ca3af" stroke-width="1.6"/>
+<text x="633.0" y="224.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">7</text>
+<text x="655.0" y="242.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#6b7280" text-anchor="start" font-weight="normal">[2]</text>
+<circle cx="445.5" cy="290.0" r="19" fill="#ffffff" stroke="#9ca3af" stroke-width="1.6"/>
+<text x="445.5" y="294.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">1</text>
+<text x="467.5" y="312.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#6b7280" text-anchor="start" font-weight="normal">[3]</text>
+<circle cx="520.5" cy="290.0" r="19" fill="#ffffff" stroke="#9ca3af" stroke-width="1.6"/>
+<text x="520.5" y="294.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">8</text>
+<text x="542.5" y="312.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#6b7280" text-anchor="start" font-weight="normal">[4]</text>
+<circle cx="595.5" cy="290.0" r="19" fill="#ffffff" stroke="#9ca3af" stroke-width="1.6"/>
+<text x="595.5" y="294.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">2</text>
+<text x="617.5" y="312.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#6b7280" text-anchor="start" font-weight="normal">[5]</text>
+<circle cx="670.5" cy="290.0" r="19" fill="#ffffff" stroke="#9ca3af" stroke-width="1.6"/>
+<text x="670.5" y="294.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">6</text>
+<text x="692.5" y="312.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#6b7280" text-anchor="start" font-weight="normal">[6]</text>
+<text x="558.0" y="116.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">原数组 [9, 4, 7, 1, 8, 2, 6]</text>
+<line x1="920.1" y1="163.0" x2="872.9" y2="207.0" stroke="#9ca3af" stroke-width="1.6"/>
+<line x1="947.9" y1="163.0" x2="995.1" y2="207.0" stroke="#9ca3af" stroke-width="1.6"/>
+<line x1="850.0" y1="236.7" x2="830.5" y2="273.3" stroke="#9ca3af" stroke-width="1.6"/>
+<line x1="868.0" y1="236.7" x2="887.5" y2="273.3" stroke="#9ca3af" stroke-width="1.6"/>
+<line x1="1000.0" y1="236.7" x2="980.5" y2="273.3" stroke="#9ca3af" stroke-width="1.6"/>
+<line x1="1018.0" y1="236.7" x2="1037.5" y2="273.3" stroke="#9ca3af" stroke-width="1.6"/>
+<circle cx="934.0" cy="150.0" r="19" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+<text x="934.0" y="154.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">1</text>
+<text x="956.0" y="172.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#6b7280" text-anchor="start" font-weight="normal">[0]</text>
+<circle cx="859.0" cy="220.0" r="19" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+<text x="859.0" y="224.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">4</text>
+<text x="881.0" y="242.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#6b7280" text-anchor="start" font-weight="normal">[1]</text>
+<circle cx="1009.0" cy="220.0" r="19" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+<text x="1009.0" y="224.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">2</text>
+<text x="1031.0" y="242.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#6b7280" text-anchor="start" font-weight="normal">[2]</text>
+<circle cx="821.5" cy="290.0" r="19" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+<text x="821.5" y="294.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">9</text>
+<text x="843.5" y="312.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#6b7280" text-anchor="start" font-weight="normal">[3]</text>
+<circle cx="896.5" cy="290.0" r="19" fill="#ffffff" stroke="#9ca3af" stroke-width="1.6"/>
+<text x="896.5" y="294.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">8</text>
+<text x="918.5" y="312.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#6b7280" text-anchor="start" font-weight="normal">[4]</text>
+<circle cx="971.5" cy="290.0" r="19" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+<text x="971.5" y="294.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">7</text>
+<text x="993.5" y="312.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#6b7280" text-anchor="start" font-weight="normal">[5]</text>
+<circle cx="1046.5" cy="290.0" r="19" fill="#ffffff" stroke="#9ca3af" stroke-width="1.6"/>
+<text x="1046.5" y="294.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">6</text>
+<text x="1068.5" y="312.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#6b7280" text-anchor="start" font-weight="normal">[6]</text>
+<text x="934.0" y="116.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">建堆后 [1, 4, 2, 9, 8, 7, 6]</text>
+<line x1="716.0" y1="220.0" x2="776.0" y2="220.0" stroke="#2563eb" stroke-width="2"/>
+<polygon points="776.0,220.0 768.1,224.2 768.1,215.8" fill="#2563eb" stroke="#2563eb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="388.0" y="370.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="start" font-weight="bold">下沉一共换了 4 次（从下标 2 → 1 → 0 往前做）</text>
+<rect x="388.0" y="384.0" width="118.0" height="32.0" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2" opacity="1"/>
+<text x="447.0" y="404.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">7 ⇄ 2</text>
+<rect x="518.0" y="384.0" width="118.0" height="32.0" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2" opacity="1"/>
+<text x="577.0" y="404.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">4 ⇄ 1</text>
+<rect x="648.0" y="384.0" width="118.0" height="32.0" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2" opacity="1"/>
+<text x="707.0" y="404.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">9 ⇄ 1</text>
+<rect x="778.0" y="384.0" width="118.0" height="32.0" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2" opacity="1"/>
+<text x="837.0" y="404.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">9 ⇄ 4</text>
+<text x="388.0" y="446.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="start" font-weight="bold">数组里的样子：树是&quot;看出来的&quot;，存储只是一个数组</text>
+<rect x="448.0" y="470.0" width="56.0" height="34.0" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2" opacity="1"/>
+<text x="476.0" y="491.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">1</text>
+<text x="476.0" y="464.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">[0]</text>
+<rect x="510.0" y="470.0" width="56.0" height="34.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<text x="538.0" y="491.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">4</text>
+<text x="538.0" y="464.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">[1]</text>
+<rect x="572.0" y="470.0" width="56.0" height="34.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<text x="600.0" y="491.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">2</text>
+<text x="600.0" y="464.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">[2]</text>
+<rect x="634.0" y="470.0" width="56.0" height="34.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<text x="662.0" y="491.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">9</text>
+<text x="662.0" y="464.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">[3]</text>
+<rect x="696.0" y="470.0" width="56.0" height="34.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<text x="724.0" y="491.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">8</text>
+<text x="724.0" y="464.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">[4]</text>
+<rect x="758.0" y="470.0" width="56.0" height="34.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<text x="786.0" y="491.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">7</text>
+<text x="786.0" y="464.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">[5]</text>
+<rect x="820.0" y="470.0" width="56.0" height="34.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<text x="848.0" y="491.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">6</text>
+<text x="848.0" y="464.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">[6]</text>
+<path d="M476,506 Q507,538 538,506" fill="none" stroke="#2563eb" stroke-width="1.3"/>
+<path d="M476,506 Q538,544 600,506" fill="none" stroke="#2563eb" stroke-width="1.3"/>
+<text x="892.0" y="492.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#2563eb" text-anchor="start" font-weight="normal">下标 0 的孩子是 1、2</text>
+<text x="388.0" y="552.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="start" font-weight="bold">一直 pop：依次弹出的就是从小到大（这就是堆排序）</text>
+<rect x="448.0" y="566.0" width="56.0" height="34.0" rx="4" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.2" opacity="1"/>
+<text x="476.0" y="587.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">1</text>
+<rect x="510.0" y="566.0" width="56.0" height="34.0" rx="4" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.2" opacity="1"/>
+<text x="538.0" y="587.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">2</text>
+<rect x="572.0" y="566.0" width="56.0" height="34.0" rx="4" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.2" opacity="1"/>
+<text x="600.0" y="587.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">4</text>
+<rect x="634.0" y="566.0" width="56.0" height="34.0" rx="4" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.2" opacity="1"/>
+<text x="662.0" y="587.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">6</text>
+<rect x="696.0" y="566.0" width="56.0" height="34.0" rx="4" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.2" opacity="1"/>
+<text x="724.0" y="587.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">7</text>
+<rect x="758.0" y="566.0" width="56.0" height="34.0" rx="4" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.2" opacity="1"/>
+<text x="786.0" y="587.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">8</text>
+<rect x="820.0" y="566.0" width="56.0" height="34.0" rx="4" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.2" opacity="1"/>
+<text x="848.0" y="587.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">9</text>
+<text x="448.0" y="624.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal">每次 pop：把末尾元素放到根，再下沉 → O(log n)。Dijkstra（第 6 张）就靠它每次取&quot;当前最近&quot;的点。</text>
+</svg>

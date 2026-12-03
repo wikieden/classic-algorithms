@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>归并排序</title><link rel="stylesheet" href="anim.css">
+<style>svg text.cap{font-size:15px;font-weight:500}svg text.num{font-size:15px;font-weight:600}svg text.s{font-size:12px}</style></head>
+<body><main>
+<h1>02 · 归并排序：两个有序段，两根指针合成一段</h1>
+<p class="sub">一图流静态图：<a href="../figures/02-merge-sort.png">02-merge-sort.png</a>（返回目录）。上排是数组本身，框住的是正在合并的区间。下面两排是这次合并的左段和右段（都已经有序），箭头是指针 i、j：每一步比较两个指针指的数，取小的写回数组。</p>
+<div class="panel"><svg id="sv" viewBox="0 0 680 360"></svg></div>
+<div class="row"><button id="play">▶ 播放</button><button id="step">→ 单步</button><button id="reset">↺ 从头开始</button></div>
+<div class="row"><label for="st">第几步</label><input type="range" id="st" min="0" max="40" step="1" value="0"><span id="stv">0</span></div>
+<p class="note">看点：① 合并永远只比较两个段的“队头”；② 一段取完，另一段剩下的直接接上；③ 自底向上：先合并长度 1 的段，再 2、4……一共 ⌈log₂ 7⌉ = 3 层。</p>
+</main>
+<script src="anim.js"></script>
+<script>
+const sv=$('sv');
+function R(x,y,w,h,col,op){return el('rect',{x,y,width:Math.max(w,1),height:Math.max(h,1),rx:3,fill:col,opacity:op??.75},sv)}
+function T(s,x,y,a,c){return txt(s,{x,y,'text-anchor':a||'start',class:c||'m'},sv)}
+function C(x,y,r,col,op){return el('circle',{cx:x,cy:y,r,fill:col,opacity:op??.8},sv)}
+function L(x1,y1,x2,y2,col,w,dash){return el('line',{x1,y1,x2,y2,stroke:col,'stroke-width':w||1.5,'stroke-dasharray':dash||''},sv)}
+function P(pts,col,w,dash){return el('polyline',{points:pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' '),fill:'none',stroke:col,'stroke-width':w||2,'stroke-dasharray':dash||'','stroke-linejoin':'round'},sv)}
+function AR(x1,y1,x2,y2,col,w){L(x1,y1,x2,y2,col,w||1.8);const a=Math.atan2(y2-y1,x2-x1),h=7;el('polygon',{points:[[x2,y2],[x2-h*Math.cos(a-0.45),y2-h*Math.sin(a-0.45)],[x2-h*Math.cos(a+0.45),y2-h*Math.sin(a+0.45)]].map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' '),fill:col},sv)}
+function cap(s){T(s,340,24,'middle','cap')}
+function PM(x0,y0,w,h,xr,yr){return (x,y)=>[x0+(x-xr[0])/(xr[1]-xr[0])*w,y0+h-(y-yr[0])/(yr[1]-yr[0])*h]}
+function CL(m,x0,y0,w,h){return (a,b)=>{const q=m(a,b);return[Math.min(Math.max(q[0],x0),x0+w),Math.min(Math.max(q[1],y0),y0+h)]}}
+function frame(x0,y0,w,h){el('rect',{x:x0,y:y0,width:w,height:h,fill:'none',stroke:'var(--line)','stroke-width':1},sv)}
+const BETA=[],AB=[];{let a=1;for(let i=0;i<1000;i++){const b=1e-4+(0.02-1e-4)*i/999;BETA.push(b);a*=1-b;AB.push(a)}}
+const abar=t=>t<=0?1:AB[Math.min(Math.round(t),1000)-1];
+function spiral(n,s){seed(s||5);const p=[];for(let i=0;i<n;i++){const th=1.5*Math.PI*(1+2*rnd());p.push([th*Math.cos(th)/10,th*Math.sin(th)/10])}return p}
+function noise(n,s){seed(s||9);const p=[];for(let i=0;i<n;i++)p.push([gauss(),gauss()]);return p}
+const MEMO={};function memo(k,f){if(!(k in MEMO))MEMO[k]=f();return MEMO[k]}
+const GET=ids=>ids.map(i=>{const e=$(i);return e.type==='checkbox'?+e.checked:+e.value});
+function SET(ids,v){ids.forEach((i,k)=>{const e=$(i);if(e.type==='checkbox')e.checked=!!v[k];else e.value=v[k];const o=$(i+'v');if(o)o.textContent=(+v[k]).toString()})}
+const GOOD='var(--good)',BAD='var(--bad)',ACC='var(--accent)',WARM='var(--warm)',PUR='var(--purple)',TEAL='var(--teal)',MUT='var(--muted)',LINE='var(--line)',TXT='var(--text)',AMB='var(--amber)';
+function BX(x,y,w,h,s,col,op,cls){R(x,y,w,h,col,op??.35);if(s!==''&&s!=null)T(String(s),x+w/2,y+h/2+5,'middle',cls||'m')}
+function ND(x,y,s,col,op,r){r=r||16;C(x,y,r,col,op??.3);el('circle',{cx:x,cy:y,r,fill:'none',stroke:col,'stroke-width':1.6},sv);T(String(s),x,y+5,'middle','m')}
+function EDGE(x1,y1,x2,y2,col,w,r){r=r||16;const d=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/d,uy=(y2-y1)/d;L(x1+ux*r,y1+uy*r,x2-ux*r,y2-uy*r,col||LINE,w||1.5)}
+function ARE(x1,y1,x2,y2,col,w,r){r=r||16;const d=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/d,uy=(y2-y1)/d;AR(x1+ux*r,y1+uy*r,x2-ux*r,y2-uy*r,col||LINE,w)}
+function AXES(x0,y0,w,h){L(x0,y0+h,x0+w,y0+h,TXT,1);L(x0,y0,x0,y0+h,TXT,1)}
+function STEPS(n){$('st').max=n-1;return [...Array(n).keys()].map(i=>[i])}
+const MA=[38,27,43,3,9,82,10],MS=[];
+(function(){const a=MA.slice();function ms(lo,hi){if(hi<=lo)return;const mid=lo+Math.ceil((hi-lo+1)/2)-1;ms(lo,mid);ms(mid+1,hi);
+ const Ls=a.slice(lo,mid+1),Rs=a.slice(mid+1,hi+1);let i=0,j=0;MS.push({a:a.slice(),lo,hi,p:lo-1,Ls,Rs,i,j,m:`合并 [${Ls}] 和 [${Rs}]`});
+ for(let p=lo;p<=hi;p++){let v,from;if(j>=Rs.length||(i<Ls.length&&Ls[i]<=Rs[j])){v=Ls[i];i++;from='左'}else{v=Rs[j];j++;from='右'}a[p]=v;
+  MS.push({a:a.slice(),lo,hi,p,Ls,Rs,i,j,m:`取${from}段的 ${v} 写到位置 ${p}`})}}
+ ms(0,6);MS.push({a:a.slice(),lo:0,hi:6,p:6,Ls:[],Rs:[],i:0,j:0,m:'完成：整个数组有序'})})();
+const IDS=['st'],F=STEPS(MS.length);
+function render(st){st=Math.min(+st,MS.length-1);const s=MS[st],x0=60,cw=78;
+ T('数组',20,92,'start','s');s.a.forEach((v,i)=>{const inR=i>=s.lo&&i<=s.hi;BX(x0+i*cw,70,cw-8,40,v,inR?(i<=s.p?GOOD:ACC):LINE,inR?.45:.2)});
+ el('rect',{x:x0+s.lo*cw-4,y:66,width:(s.hi-s.lo+1)*cw,height:48,rx:6,fill:'none',stroke:WARM,'stroke-width':2},sv);
+ const row2=(arr,y,ptr,lab,col)=>{T(lab,20,y+25,'start','s');arr.forEach((v,i)=>BX(x0+i*cw,y,cw-8,40,v,i<ptr?LINE:col,i<ptr?.2:.45));if(ptr<arr.length&&arr.length)AR(x0+ptr*cw+cw/2-4,y+70,x0+ptr*cw+cw/2-4,y+44,col,2)};
+ if(s.Ls.length){row2(s.Ls,160,s.i,'左段',ACC);row2(s.Rs,250,s.j,'右段',PUR);T('i',x0+Math.min(s.i,s.Ls.length)*cw+cw/2+6,226,'start','m');T('j',x0+Math.min(s.j,s.Rs.length)*cw+cw/2+6,316,'start','m')}
+ T(s.m,30,52,'start','m');cap(`归并排序：第 ${st+1} / ${MS.length} 步`)}
+let k=0,custom=null;
+function draw(){clear(sv);const v=custom||F[k];SET(IDS,v);render(...v)}
+function reset(){k=0;custom=null;draw()}
+function next(){if(custom!==null){custom=null;draw();return true}if(k>=F.length-1)return false;k++;draw();return true}
+IDS.forEach(i=>{const e=$(i);const f=()=>{ANIM.stop();custom=GET(IDS);draw()};e.oninput=f;e.onchange=f});
+setupPlayer({captureSeed:1,reset,next},1600);
+</script><a href="https://wikieden.github.io/ai-books/" style="position:fixed;right:12px;bottom:12px;z-index:99;padding:4px 10px;border-radius:14px;background:rgba(127,127,127,.18);color:inherit;font:13px/1.6 system-ui,sans-serif;text-decoration:none">← 全部讲义书</a>
+</body></html>

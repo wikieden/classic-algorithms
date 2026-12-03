@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>二分查找</title><link rel="stylesheet" href="anim.css">
+<style>svg text.cap{font-size:15px;font-weight:500}svg text.num{font-size:15px;font-weight:600}svg text.s{font-size:12px}</style></head>
+<body><main>
+<h1>03 · 二分查找：每一轮扔掉一半</h1>
+<p class="sub">一图流静态图：<a href="../figures/03-binary-search.png">03-binary-search.png</a>（返回目录）。在 10 个有序的数里找目标。蓝色是还可能的区间 [lo, hi]，橙色是这一轮看的中间位置 mid，灰色是已经排除的。换一个目标看找不到时停在哪里。</p>
+<div class="panel"><svg id="sv" viewBox="0 0 680 360"></svg></div>
+<div class="row"><button id="play">▶ 播放</button><button id="step">→ 单步</button><button id="reset">↺ 从头开始</button></div>
+<div class="row"><label for="t">找哪个数</label><select id="t"><option value="13">13</option><option value="8">8（不存在）</option><option value="19">19</option><option value="1">1</option></select><label for="st">第几轮</label><input type="range" id="st" min="0" max="4" step="1" value="0"><span id="stv">0</span></div>
+<p class="note">看点：① a[mid] 比目标小就扔掉左半（lo = mid + 1），大就扔掉右半（hi = mid − 1）；② 10 个数最多 4 轮；③ 找不到时 lo > hi，lo 正好是应该插入的位置。</p>
+</main>
+<script src="anim.js"></script>
+<script>
+const sv=$('sv');
+function R(x,y,w,h,col,op){return el('rect',{x,y,width:Math.max(w,1),height:Math.max(h,1),rx:3,fill:col,opacity:op??.75},sv)}
+function T(s,x,y,a,c){return txt(s,{x,y,'text-anchor':a||'start',class:c||'m'},sv)}
+function C(x,y,r,col,op){return el('circle',{cx:x,cy:y,r,fill:col,opacity:op??.8},sv)}
+function L(x1,y1,x2,y2,col,w,dash){return el('line',{x1,y1,x2,y2,stroke:col,'stroke-width':w||1.5,'stroke-dasharray':dash||''},sv)}
+function P(pts,col,w,dash){return el('polyline',{points:pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' '),fill:'none',stroke:col,'stroke-width':w||2,'stroke-dasharray':dash||'','stroke-linejoin':'round'},sv)}
+function AR(x1,y1,x2,y2,col,w){L(x1,y1,x2,y2,col,w||1.8);const a=Math.atan2(y2-y1,x2-x1),h=7;el('polygon',{points:[[x2,y2],[x2-h*Math.cos(a-0.45),y2-h*Math.sin(a-0.45)],[x2-h*Math.cos(a+0.45),y2-h*Math.sin(a+0.45)]].map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' '),fill:col},sv)}
+function cap(s){T(s,340,24,'middle','cap')}
+function PM(x0,y0,w,h,xr,yr){return (x,y)=>[x0+(x-xr[0])/(xr[1]-xr[0])*w,y0+h-(y-yr[0])/(yr[1]-yr[0])*h]}
+function CL(m,x0,y0,w,h){return (a,b)=>{const q=m(a,b);return[Math.min(Math.max(q[0],x0),x0+w),Math.min(Math.max(q[1],y0),y0+h)]}}
+function frame(x0,y0,w,h){el('rect',{x:x0,y:y0,width:w,height:h,fill:'none',stroke:'var(--line)','stroke-width':1},sv)}
+const BETA=[],AB=[];{let a=1;for(let i=0;i<1000;i++){const b=1e-4+(0.02-1e-4)*i/999;BETA.push(b);a*=1-b;AB.push(a)}}
+const abar=t=>t<=0?1:AB[Math.min(Math.round(t),1000)-1];
+function spiral(n,s){seed(s||5);const p=[];for(let i=0;i<n;i++){const th=1.5*Math.PI*(1+2*rnd());p.push([th*Math.cos(th)/10,th*Math.sin(th)/10])}return p}
+function noise(n,s){seed(s||9);const p=[];for(let i=0;i<n;i++)p.push([gauss(),gauss()]);return p}
+const MEMO={};function memo(k,f){if(!(k in MEMO))MEMO[k]=f();return MEMO[k]}
+const GET=ids=>ids.map(i=>{const e=$(i);return e.type==='checkbox'?+e.checked:+e.value});
+function SET(ids,v){ids.forEach((i,k)=>{const e=$(i);if(e.type==='checkbox')e.checked=!!v[k];else e.value=v[k];const o=$(i+'v');if(o)o.textContent=(+v[k]).toString()})}
+const GOOD='var(--good)',BAD='var(--bad)',ACC='var(--accent)',WARM='var(--warm)',PUR='var(--purple)',TEAL='var(--teal)',MUT='var(--muted)',LINE='var(--line)',TXT='var(--text)',AMB='var(--amber)';
+function BX(x,y,w,h,s,col,op,cls){R(x,y,w,h,col,op??.35);if(s!==''&&s!=null)T(String(s),x+w/2,y+h/2+5,'middle',cls||'m')}
+function ND(x,y,s,col,op,r){r=r||16;C(x,y,r,col,op??.3);el('circle',{cx:x,cy:y,r,fill:'none',stroke:col,'stroke-width':1.6},sv);T(String(s),x,y+5,'middle','m')}
+function EDGE(x1,y1,x2,y2,col,w,r){r=r||16;const d=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/d,uy=(y2-y1)/d;L(x1+ux*r,y1+uy*r,x2-ux*r,y2-uy*r,col||LINE,w||1.5)}
+function ARE(x1,y1,x2,y2,col,w,r){r=r||16;const d=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/d,uy=(y2-y1)/d;AR(x1+ux*r,y1+uy*r,x2-ux*r,y2-uy*r,col||LINE,w)}
+function AXES(x0,y0,w,h){L(x0,y0+h,x0+w,y0+h,TXT,1);L(x0,y0,x0,y0+h,TXT,1)}
+function STEPS(n){$('st').max=n-1;return [...Array(n).keys()].map(i=>[i])}
+const BA=[1,3,5,7,9,11,13,15,17,19];const IDS=['t','st'],F=[[13,0],[13,1],[13,2],[13,3],[8,0],[8,1],[8,2],[8,3],[8,4],[19,0],[19,1],[19,2],[19,3]];
+function trace(t){let lo=0,hi=9;const tr=[];while(lo<=hi){const mid=lo+((hi-lo)>>1);const v=BA[mid];let m;if(v===t){tr.push({lo,hi,mid,m:`a[${mid}] = ${v}，找到了`,done:1});return tr}
+ if(v<t){m=`a[${mid}] = ${v} < ${t}：扔掉左半，lo = ${mid+1}`;tr.push({lo,hi,mid,m});lo=mid+1}else{m=`a[${mid}] = ${v} > ${t}：扔掉右半，hi = ${mid-1}`;tr.push({lo,hi,mid,m});hi=mid-1}}
+ tr.push({lo,hi,mid:-1,m:`lo = ${lo} > hi = ${hi}：区间空了，${t} 不存在，应插在下标 ${lo}`,done:1});return tr}
+function render(t,st){t=+t;const tr=trace(t);st=Math.min(+st,tr.length-1);const s=tr[st],x0=40,cw=60;
+ BA.forEach((v,i)=>{const inR=i>=s.lo&&i<=s.hi;let col=inR?ACC:LINE;if(i===s.mid)col=s.done?GOOD:WARM;BX(x0+i*cw,130,cw-6,48,v,col,inR||i===s.mid?.45:.15);T(`[${i}]`,x0+i*cw+(cw-6)/2,120,'middle','s')});
+ const mk=(i,lab,y,col)=>{if(i<0||i>9)return;AR(x0+i*cw+(cw-6)/2,y,x0+i*cw+(cw-6)/2,y-22,col,2);T(lab,x0+i*cw+(cw-6)/2,y+16,'middle','m')};
+ mk(s.lo,'lo',208,ACC);if(s.hi!==s.lo)mk(s.hi,'hi',208,ACC);if(s.mid>=0)mk(s.mid,'mid',250,WARM);
+ if(s.hi<s.lo&&s.lo<=10)T('↑ 插入点',x0+s.lo*cw-6,300,'middle','m');
+ T(s.m,30,80,'start','m');T(`区间里还剩 ${Math.max(0,s.hi-s.lo+1)} 个数`,30,330,'start','s');cap(`找 ${t}：第 ${st+1} 轮`)}
+let k=0,custom=null;
+function draw(){clear(sv);const v=custom||F[k];SET(IDS,v);render(...v)}
+function reset(){k=0;custom=null;draw()}
+function next(){if(custom!==null){custom=null;draw();return true}if(k>=F.length-1)return false;k++;draw();return true}
+IDS.forEach(i=>{const e=$(i);const f=()=>{ANIM.stop();custom=GET(IDS);draw()};e.oninput=f;e.onchange=f});
+setupPlayer({captureSeed:1,reset,next},1600);
+</script><a href="https://wikieden.github.io/ai-books/" style="position:fixed;right:12px;bottom:12px;z-index:99;padding:4px 10px;border-radius:14px;background:rgba(127,127,127,.18);color:inherit;font:13px/1.6 system-ui,sans-serif;text-decoration:none">← 全部讲义书</a>
+</body></html>

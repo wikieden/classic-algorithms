@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BFS 与 DFS</title><link rel="stylesheet" href="anim.css">
+<style>svg text.cap{font-size:15px;font-weight:500}svg text.num{font-size:15px;font-weight:600}svg text.s{font-size:12px}</style></head>
+<body><main>
+<h1>05 · BFS 与 DFS：同一张图，队列一圈圈扩，栈一条路钻到底</h1>
+<p class="sub">一图流静态图：<a href="../figures/05-bfs-dfs.png">05-bfs-dfs.png</a>（返回目录）。选 BFS 或 DFS，一步步走。绿色是已经访问的点（数字是第几个被访问），橙色是当前正在处理的点；右边是容器里排队的点：BFS 用队列（先进先出），DFS 用递归栈（后进先出）。</p>
+<div class="panel"><svg id="sv" viewBox="0 0 680 360"></svg></div>
+<div class="row"><button id="play">▶ 播放</button><button id="step">→ 单步</button><button id="reset">↺ 从头开始</button></div>
+<div class="row"><label for="m">算法</label><select id="m"><option value="0">BFS（队列）</option><option value="1">DFS（递归）</option></select><label for="st">第几步</label><input type="range" id="st" min="0" max="20" step="1" value="0"><span id="stv">0</span></div>
+<p class="note">看点：① BFS 先访问完 B、C（距离 1），再 D、E、F（距离 2），最后 G；② DFS 从 A 进 B 再进 D、G，钻到底再回头去 E、F，C 最后才访问；③ 两者都在“放进容器时”就标记，每个点只进一次。</p>
+</main>
+<script src="anim.js"></script>
+<script>
+const sv=$('sv');
+function R(x,y,w,h,col,op){return el('rect',{x,y,width:Math.max(w,1),height:Math.max(h,1),rx:3,fill:col,opacity:op??.75},sv)}
+function T(s,x,y,a,c){return txt(s,{x,y,'text-anchor':a||'start',class:c||'m'},sv)}
+function C(x,y,r,col,op){return el('circle',{cx:x,cy:y,r,fill:col,opacity:op??.8},sv)}
+function L(x1,y1,x2,y2,col,w,dash){return el('line',{x1,y1,x2,y2,stroke:col,'stroke-width':w||1.5,'stroke-dasharray':dash||''},sv)}
+function P(pts,col,w,dash){return el('polyline',{points:pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' '),fill:'none',stroke:col,'stroke-width':w||2,'stroke-dasharray':dash||'','stroke-linejoin':'round'},sv)}
+function AR(x1,y1,x2,y2,col,w){L(x1,y1,x2,y2,col,w||1.8);const a=Math.atan2(y2-y1,x2-x1),h=7;el('polygon',{points:[[x2,y2],[x2-h*Math.cos(a-0.45),y2-h*Math.sin(a-0.45)],[x2-h*Math.cos(a+0.45),y2-h*Math.sin(a+0.45)]].map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' '),fill:col},sv)}
+function cap(s){T(s,340,24,'middle','cap')}
+function PM(x0,y0,w,h,xr,yr){return (x,y)=>[x0+(x-xr[0])/(xr[1]-xr[0])*w,y0+h-(y-yr[0])/(yr[1]-yr[0])*h]}
+function CL(m,x0,y0,w,h){return (a,b)=>{const q=m(a,b);return[Math.min(Math.max(q[0],x0),x0+w),Math.min(Math.max(q[1],y0),y0+h)]}}
+function frame(x0,y0,w,h){el('rect',{x:x0,y:y0,width:w,height:h,fill:'none',stroke:'var(--line)','stroke-width':1},sv)}
+const BETA=[],AB=[];{let a=1;for(let i=0;i<1000;i++){const b=1e-4+(0.02-1e-4)*i/999;BETA.push(b);a*=1-b;AB.push(a)}}
+const abar=t=>t<=0?1:AB[Math.min(Math.round(t),1000)-1];
+function spiral(n,s){seed(s||5);const p=[];for(let i=0;i<n;i++){const th=1.5*Math.PI*(1+2*rnd());p.push([th*Math.cos(th)/10,th*Math.sin(th)/10])}return p}
+function noise(n,s){seed(s||9);const p=[];for(let i=0;i<n;i++)p.push([gauss(),gauss()]);return p}
+const MEMO={};function memo(k,f){if(!(k in MEMO))MEMO[k]=f();return MEMO[k]}
+const GET=ids=>ids.map(i=>{const e=$(i);return e.type==='checkbox'?+e.checked:+e.value});
+function SET(ids,v){ids.forEach((i,k)=>{const e=$(i);if(e.type==='checkbox')e.checked=!!v[k];else e.value=v[k];const o=$(i+'v');if(o)o.textContent=(+v[k]).toString()})}
+const GOOD='var(--good)',BAD='var(--bad)',ACC='var(--accent)',WARM='var(--warm)',PUR='var(--purple)',TEAL='var(--teal)',MUT='var(--muted)',LINE='var(--line)',TXT='var(--text)',AMB='var(--amber)';
+function BX(x,y,w,h,s,col,op,cls){R(x,y,w,h,col,op??.35);if(s!==''&&s!=null)T(String(s),x+w/2,y+h/2+5,'middle',cls||'m')}
+function ND(x,y,s,col,op,r){r=r||16;C(x,y,r,col,op??.3);el('circle',{cx:x,cy:y,r,fill:'none',stroke:col,'stroke-width':1.6},sv);T(String(s),x,y+5,'middle','m')}
+function EDGE(x1,y1,x2,y2,col,w,r){r=r||16;const d=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/d,uy=(y2-y1)/d;L(x1+ux*r,y1+uy*r,x2-ux*r,y2-uy*r,col||LINE,w||1.5)}
+function ARE(x1,y1,x2,y2,col,w,r){r=r||16;const d=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/d,uy=(y2-y1)/d;AR(x1+ux*r,y1+uy*r,x2-ux*r,y2-uy*r,col||LINE,w)}
+function AXES(x0,y0,w,h){L(x0,y0+h,x0+w,y0+h,TXT,1);L(x0,y0,x0,y0+h,TXT,1)}
+function STEPS(n){$('st').max=n-1;return [...Array(n).keys()].map(i=>[i])}
+const GP={A:[60,180],B:[200,90],C:[200,270],D:[350,50],E:[350,180],F:[350,310],G:[500,50]};
+const GE=[['A','B'],['A','C'],['B','D'],['B','E'],['C','F'],['E','F'],['D','G']];const ADJ={};Object.keys(GP).forEach(k2=>ADJ[k2]=[]);GE.forEach(([a,b])=>{ADJ[a].push(b);ADJ[b].push(a)});Object.values(ADJ).forEach(v=>v.sort());
+function bfs(){const tr=[],seen=['A'],q=['A'],ord=[];tr.push({ord:[],cur:null,c:['A'],m:'起点 A 进队列'});
+ while(q.length){const u=q.shift();ord.push(u);const add=[];ADJ[u].forEach(v=>{if(!seen.includes(v)){seen.push(v);q.push(v);add.push(v)}});tr.push({ord:ord.slice(),cur:u,c:q.slice(),m:`出队 ${u}，访问它；新邻居 ${add.join('、')||'无'} 进队尾`})}
+ tr.push({ord,cur:null,c:[],m:'队列空了：结束'});return tr}
+function dfs(){const tr=[],seen=[],ord=[],stack=[];function go(u){seen.push(u);ord.push(u);stack.push(u);tr.push({ord:ord.slice(),cur:u,c:stack.slice(),m:`进入 ${u}，访问它`});
+ ADJ[u].forEach(v=>{if(!seen.includes(v))go(v)});stack.pop();tr.push({ord:ord.slice(),cur:stack[stack.length-1]||null,c:stack.slice(),m:`${u} 的邻居都访问过了：回到 ${stack[stack.length-1]||'起点之外'}`})}
+ go('A');return tr}
+const TRS=[bfs(),dfs()];const IDS=['m','st'],F=[...TRS[0].map((_,i)=>[0,i]),...TRS[1].map((_,i)=>[1,i])];
+function render(m,st){m=+m;const tr=TRS[m];st=Math.min(+st,tr.length-1);const s=tr[st];
+ GE.forEach(([a,b])=>EDGE(...GP[a],...GP[b],LINE,1.5,18));
+ Object.entries(GP).forEach(([k2,p])=>{const i=s.ord.indexOf(k2);ND(p[0],p[1],k2,k2===s.cur?WARM:(i>=0?GOOD:(s.c.includes(k2)?ACC:MUT)),i>=0||s.c.includes(k2)?.4:.1,18);if(i>=0)T(String(i+1),p[0]+20,p[1]-16,'start','num')});
+ T(m?'递归栈（底 → 顶）':'队列（头 → 尾）',560,80,'start','m');s.c.forEach((v,i)=>BX(560,92+i*36,90,30,v,ACC,.35));
+ T('访问顺序：'+s.ord.join(' → '),30,345,'start','m');T(s.m,30,62,'start','m');cap(`${m?'DFS':'BFS'}：第 ${st+1} / ${tr.length} 步`)}
+let k=0,custom=null;
+function draw(){clear(sv);const v=custom||F[k];SET(IDS,v);render(...v)}
+function reset(){k=0;custom=null;draw()}
+function next(){if(custom!==null){custom=null;draw();return true}if(k>=F.length-1)return false;k++;draw();return true}
+IDS.forEach(i=>{const e=$(i);const f=()=>{ANIM.stop();custom=GET(IDS);draw()};e.oninput=f;e.onchange=f});
+setupPlayer({captureSeed:1,reset,next},1600);
+</script><a href="https://wikieden.github.io/ai-books/" style="position:fixed;right:12px;bottom:12px;z-index:99;padding:4px 10px;border-radius:14px;background:rgba(127,127,127,.18);color:inherit;font:13px/1.6 system-ui,sans-serif;text-decoration:none">← 全部讲义书</a>
+</body></html>

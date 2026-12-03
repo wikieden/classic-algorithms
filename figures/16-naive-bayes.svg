@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="720" viewBox="0 0 1120 720">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">朴素贝叶斯 Naive Bayes</text>
+<text x="16.0" y="710.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">例子是编的：100 封训练邮件（40 封垃圾、60 封正常），只看 4 个词是否出现；新邮件含&quot;免费&quot;和&quot;会议&quot;。</text>
+<text x="16.0" y="54.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="bold">用贝叶斯公式反推类别，再&quot;天真地&quot;假设各特征互相独立，概率就能连乘</text>
+<text x="16.0" y="79.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#2563eb" text-anchor="start" font-weight="bold">核心思想</text>
+<rect x="16.0" y="85.0" width="350.0" height="86.5" rx="7" fill="#e0ecff" stroke="#2563eb" stroke-width="1" opacity="1"/>
+<text x="27.0" y="102.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">要算 P(垃圾 | 这封邮件)。贝叶斯公式把它换成 P(邮</text>
+<text x="27.0" y="120.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">件 | 垃圾)·P(垃圾)。邮件由很多词组成，假设在已知</text>
+<text x="27.0" y="138.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">类别时每个词独立出现，P(邮件 | 垃圾) 就是每个词概</text>
+<text x="27.0" y="156.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">率的乘积——全靠数数，训练极快。</text>
+<text x="16.0" y="194.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="start" font-weight="bold">步骤</text>
+<circle cx="26.0" cy="211.5" r="9" fill="#2563eb" stroke="none" stroke-width="1.4"/>
+<text x="26.0" y="215.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">1</text>
+<text x="42.0" y="215.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">数先验：P(垃圾) = 垃圾邮件数 / 总数</text>
+<circle cx="26.0" cy="235.5" r="9" fill="#2563eb" stroke="none" stroke-width="1.4"/>
+<text x="26.0" y="239.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">2</text>
+<text x="42.0" y="239.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">数似然：每个类别里，每个词出现的比例（加 1 平滑）</text>
+<circle cx="26.0" cy="259.5" r="9" fill="#2563eb" stroke="none" stroke-width="1.4"/>
+<text x="26.0" y="263.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">3</text>
+<text x="42.0" y="263.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">新邮件：把先验和每个词的似然连乘（实际用对数相加）</text>
+<circle cx="26.0" cy="283.5" r="9" fill="#2563eb" stroke="none" stroke-width="1.4"/>
+<text x="26.0" y="287.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">4</text>
+<text x="42.0" y="287.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">哪个类别的分数大就判给谁</text>
+<text x="16.0" y="315.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#6b7280" text-anchor="start" font-weight="bold">公式 / 伪代码</text>
+<rect x="16.0" y="321.5" width="350.0" height="107.8" rx="7" fill="#f3f4f6" stroke="#6b7280" stroke-width="1" opacity="1"/>
+<text x="27.0" y="339.0" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">P(c | x) ∝ P(c) · Πⱼ P(xⱼ | c)</text>
+<text x="27.0" y="357.8" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">拉普拉斯平滑（伯努利）:</text>
+<text x="27.0" y="376.5" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">  P(词 | c) = (含词的邮件数 + 1) / (N_c + 2)</text>
+<text x="27.0" y="395.2" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">log 几率 = log P(s)/P(h)</text>
+<text x="27.0" y="414.0" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">         + Σⱼ log P(xⱼ|s)/P(xⱼ|h)</text>
+<text x="16.0" y="452.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#16a34a" text-anchor="start" font-weight="bold">复杂度</text>
+<rect x="16.0" y="458.2" width="350.0" height="50.2" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1" opacity="1"/>
+<text x="27.0" y="475.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">训练 O(n·d)（数一遍），预测 O(d)。小数据、高维稀</text>
+<text x="27.0" y="493.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">疏（文本）时又快又不差。</text>
+<text x="16.0" y="531.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#dc2626" text-anchor="start" font-weight="bold">易错点</text>
+<rect x="16.0" y="537.5" width="350.0" height="86.5" rx="7" fill="#fee2e2" stroke="#dc2626" stroke-width="1" opacity="1"/>
+<text x="27.0" y="555.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">不加平滑时，训练集没见过的词概率为 0，一乘全变 0。</text>
+<text x="27.0" y="573.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">连乘很多小概率会下溢，必须取对数。独立假设通常不成</text>
+<text x="27.0" y="591.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">立，所以输出的概率不准（偏极端），但排序 / 分类往</text>
+<text x="27.0" y="609.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">往还行。</text>
+<line x1="370.0" y1="66.0" x2="370.0" y2="690.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="388.0" y="78.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="start" font-weight="bold">第 1 步：数数（括号里是加 1 平滑后的概率）</text>
+<text x="433.0" y="104.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="bold">词</text>
+<text x="578.0" y="104.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="bold">垃圾邮件里出现</text>
+<text x="778.0" y="104.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="bold">正常邮件里出现</text>
+<text x="933.0" y="104.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="bold">比值</text>
+<rect x="390.0" y="112.0" width="86.0" height="26.0" rx="4" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.2" opacity="1"/>
+<text x="433.0" y="129.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">免费</text>
+<rect x="480.0" y="112.0" width="196.0" height="26.0" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2" opacity="1"/>
+<text x="578.0" y="129.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">24/40  (0.595)</text>
+<rect x="680.0" y="112.0" width="196.0" height="26.0" rx="4" fill="#e0ecff" stroke="#2563eb" stroke-width="1.2" opacity="1"/>
+<text x="778.0" y="129.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">3/60  (0.065)</text>
+<rect x="880.0" y="112.0" width="106.0" height="26.0" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2" opacity="1"/>
+<text x="933.0" y="129.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">9.23</text>
+<rect x="390.0" y="142.0" width="86.0" height="26.0" rx="4" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.2" opacity="1"/>
+<text x="433.0" y="159.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">中奖</text>
+<rect x="480.0" y="142.0" width="196.0" height="26.0" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2" opacity="1"/>
+<text x="578.0" y="159.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">16/40  (0.405)</text>
+<rect x="680.0" y="142.0" width="196.0" height="26.0" rx="4" fill="#e0ecff" stroke="#2563eb" stroke-width="1.2" opacity="1"/>
+<text x="778.0" y="159.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">1/60  (0.032)</text>
+<rect x="880.0" y="142.0" width="106.0" height="26.0" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2" opacity="1"/>
+<text x="933.0" y="159.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">12.55</text>
+<rect x="390.0" y="172.0" width="86.0" height="26.0" rx="4" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.2" opacity="1"/>
+<text x="433.0" y="189.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">会议</text>
+<rect x="480.0" y="172.0" width="196.0" height="26.0" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2" opacity="1"/>
+<text x="578.0" y="189.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">2/40  (0.071)</text>
+<rect x="680.0" y="172.0" width="196.0" height="26.0" rx="4" fill="#e0ecff" stroke="#2563eb" stroke-width="1.2" opacity="1"/>
+<text x="778.0" y="189.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">30/60  (0.500)</text>
+<rect x="880.0" y="172.0" width="106.0" height="26.0" rx="4" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.2" opacity="1"/>
+<text x="933.0" y="189.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">0.14</text>
+<rect x="390.0" y="202.0" width="86.0" height="26.0" rx="4" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.2" opacity="1"/>
+<text x="433.0" y="219.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">报告</text>
+<rect x="480.0" y="202.0" width="196.0" height="26.0" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2" opacity="1"/>
+<text x="578.0" y="219.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">4/40  (0.119)</text>
+<rect x="680.0" y="202.0" width="196.0" height="26.0" rx="4" fill="#e0ecff" stroke="#2563eb" stroke-width="1.2" opacity="1"/>
+<text x="778.0" y="219.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">24/60  (0.403)</text>
+<rect x="880.0" y="202.0" width="106.0" height="26.0" rx="4" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.2" opacity="1"/>
+<text x="933.0" y="219.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">0.30</text>
+<text x="388.0" y="250.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">先验：P(垃圾) = 40/100，P(正常) = 60/100</text>
+<text x="388.0" y="284.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="start" font-weight="bold">第 2 步：新邮件 = {含&quot;免费&quot;，不含&quot;中奖&quot;，含&quot;会议&quot;，不含&quot;报告&quot;}，对数几率一项项加</text>
+<line x1="718.0" y1="304.0" x2="718.0" y2="520.0" stroke="#1f2937" stroke-width="1.2"/>
+<text x="508.0" y="530.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#2563eb" text-anchor="start" font-weight="normal">← 更像正常</text>
+<text x="928.0" y="530.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#dc2626" text-anchor="end" font-weight="normal">更像垃圾 →</text>
+<text x="488.0" y="326.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="normal">先验</text>
+<rect x="689.6" y="312.0" width="28.4" height="22.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.6"/>
+<text x="683.6" y="328.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#2563eb" text-anchor="end" font-weight="normal">-0.41</text>
+<text x="488.0" y="362.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="normal">含&quot;免费&quot;</text>
+<rect x="718.0" y="348.0" width="155.5" height="22.0" rx="3" fill="#dc2626" stroke="none" stroke-width="1.4" opacity="0.6"/>
+<text x="879.5" y="364.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#dc2626" text-anchor="start" font-weight="normal">+2.22</text>
+<text x="488.0" y="398.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="normal">不含&quot;中奖&quot;</text>
+<rect x="684.0" y="384.0" width="34.0" height="22.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.6"/>
+<text x="678.0" y="400.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#2563eb" text-anchor="end" font-weight="normal">-0.49</text>
+<text x="488.0" y="434.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="normal">含&quot;会议&quot;</text>
+<rect x="581.8" y="420.0" width="136.2" height="22.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.6"/>
+<text x="575.8" y="436.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#2563eb" text-anchor="end" font-weight="normal">-1.95</text>
+<text x="488.0" y="470.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="normal">不含&quot;报告&quot;</text>
+<rect x="718.0" y="456.0" width="27.3" height="22.0" rx="3" fill="#dc2626" stroke="none" stroke-width="1.4" opacity="0.6"/>
+<text x="751.3" y="472.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#dc2626" text-anchor="start" font-weight="normal">+0.39</text>
+<text x="488.0" y="506.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="bold">合计</text>
+<rect x="702.2" y="492.0" width="15.8" height="22.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="696.2" y="508.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#2563eb" text-anchor="end" font-weight="normal">-0.23</text>
+<text x="388.0" y="554.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">P(垃圾 | 邮件) = σ(-0.23) = 44.4%：&quot;免费&quot;把分数往垃圾那边推得很远，&quot;会议&quot;拉回来一大截。</text>
+<text x="388.0" y="578.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal">σ 是逻辑回归里的 sigmoid（第 10 张）——朴素贝叶斯的对数几率本身就是一个线性模型。</text>
+</svg>

@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="756" viewBox="0 0 1120 756">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">变分自编码器 VAE</text>
+<text x="16.0" y="746.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">KL 数字按一维公式算；潜空间示意图里的椭圆位置是编的。</text>
+<text x="16.0" y="54.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="bold">编码器输出一个分布而不是一个点，从中采样再解码；损失 = 重建误差 + 让分布贴近标准正态的 KL</text>
+<text x="16.0" y="79.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#2563eb" text-anchor="start" font-weight="bold">核心思想</text>
+<rect x="16.0" y="85.0" width="350.0" height="122.8" rx="7" fill="#e0ecff" stroke="#2563eb" stroke-width="1" opacity="1"/>
+<text x="27.0" y="102.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">普通自编码器的潜空间坑坑洼洼，随便取一点解码出来是</text>
+<text x="27.0" y="120.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">乱码。VAE（Variational Autoencoder：变分 / 自</text>
+<text x="27.0" y="138.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">编码器）让每个输入编码成一个高斯 N(μ, σ²)，并用</text>
+<text x="27.0" y="156.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">KL 散度把它们都拉向 N(0, I)，潜空间就变得连续、</text>
+<text x="27.0" y="175.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">可以采样生成。重参数化技巧 z = μ + σ·ε 把随机性</text>
+<text x="27.0" y="193.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">挪到 ε 上，梯度才能穿过采样传回编码器。</text>
+<text x="16.0" y="230.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="start" font-weight="bold">步骤</text>
+<circle cx="26.0" cy="247.8" r="9" fill="#2563eb" stroke="none" stroke-width="1.4"/>
+<text x="26.0" y="251.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">1</text>
+<text x="42.0" y="251.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">编码器：x → μ、log σ²（两个向量）</text>
+<circle cx="26.0" cy="271.8" r="9" fill="#2563eb" stroke="none" stroke-width="1.4"/>
+<text x="26.0" y="275.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">2</text>
+<text x="42.0" y="275.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">重参数化采样：ε ~ N(0, I)，z = μ + σ ⊙ ε</text>
+<circle cx="26.0" cy="295.8" r="9" fill="#2563eb" stroke="none" stroke-width="1.4"/>
+<text x="26.0" y="299.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">3</text>
+<text x="42.0" y="299.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">解码器：z → x′，重建损失 ‖x − x′‖²（或交叉熵）</text>
+<circle cx="26.0" cy="319.8" r="9" fill="#2563eb" stroke="none" stroke-width="1.4"/>
+<text x="26.0" y="323.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">4</text>
+<text x="42.0" y="323.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">加 KL(N(μ,σ²) ‖ N(0,I))，两项一起反向传播；生成</text>
+<text x="42.0" y="341.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">时直接从 N(0,I) 采 z</text>
+<text x="16.0" y="369.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#6b7280" text-anchor="start" font-weight="bold">公式 / 伪代码</text>
+<rect x="16.0" y="375.8" width="350.0" height="126.5" rx="7" fill="#f3f4f6" stroke="#6b7280" stroke-width="1" opacity="1"/>
+<text x="27.0" y="393.2" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">loss = 重建(x, x′) + KL</text>
+<text x="27.0" y="412.0" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">KL = ½ Σⱼ (μⱼ² + σⱼ² − 1 − log σⱼ²)</text>
+<text x="27.0" y="430.8" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">z = mu + exp(0.5 * logvar) * randn_like(mu)</text>
+<text x="27.0" y="449.5" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal"></text>
+<text x="27.0" y="468.2" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">等价于最大化 ELBO：</text>
+<text x="27.0" y="487.0" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">log p(x) ≥ E_q[log p(x|z)] − KL(q‖p)</text>
+<text x="16.0" y="525.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#16a34a" text-anchor="start" font-weight="bold">复杂度</text>
+<rect x="16.0" y="531.2" width="350.0" height="68.4" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1" opacity="1"/>
+<text x="27.0" y="548.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">和同大小的自编码器差不多，只多一个采样和 KL 项。</text>
+<text x="27.0" y="566.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">Stable Diffusion 先用 VAE 把图压到潜空间再做扩</text>
+<text x="27.0" y="585.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">散（第 31 张）。</text>
+<text x="16.0" y="622.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#dc2626" text-anchor="start" font-weight="bold">易错点</text>
+<rect x="16.0" y="628.6" width="350.0" height="86.5" rx="7" fill="#fee2e2" stroke="#dc2626" stroke-width="1" opacity="1"/>
+<text x="27.0" y="646.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">让网络输出 log σ² 而不是 σ（保证正数、数值稳定）。</text>
+<text x="27.0" y="664.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">KL 太强会&quot;后验坍塌&quot;：z 不带信息，解码器自己瞎画；</text>
+<text x="27.0" y="682.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">可以先小权重再慢慢加（KL annealing），或用</text>
+<text x="27.0" y="700.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">β-VAE 调权重。VAE 生成的图通常偏糊。</text>
+<line x1="370.0" y1="66.0" x2="370.0" y2="726.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="388.0" y="78.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="start" font-weight="bold">结构：中间那一步是&quot;采样&quot;，用重参数化让梯度能穿过去</text>
+<rect x="388.0" y="140.0" width="70.0" height="50.0" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.4" opacity="1"/>
+<text x="423.0" y="161.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="bold">x</text>
+<text x="423.0" y="181.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal">输入图</text>
+<rect x="488.0" y="130.0" width="110.0" height="70.0" rx="8" fill="#e0ecff" stroke="#2563eb" stroke-width="1.4" opacity="1"/>
+<text x="543.0" y="161.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#1f2937" text-anchor="middle" font-weight="bold">编码器</text>
+<text x="543.0" y="178.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal">q(z|x)</text>
+<rect x="633.0" y="110.0" width="80.0" height="40.0" rx="8" fill="#e0ecff" stroke="#2563eb" stroke-width="1.4" opacity="1"/>
+<text x="673.0" y="134.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="bold">μ</text>
+<rect x="633.0" y="180.0" width="80.0" height="40.0" rx="8" fill="#e0ecff" stroke="#2563eb" stroke-width="1.4" opacity="1"/>
+<text x="673.0" y="204.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="bold">σ</text>
+<rect x="748.0" y="220.0" width="100.0" height="36.0" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.4" opacity="1"/>
+<text x="798.0" y="241.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="bold">ε ~ N(0, I)</text>
+<rect x="758.0" y="140.0" width="90.0" height="50.0" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4" opacity="1"/>
+<text x="803.0" y="161.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="bold">z</text>
+<text x="803.0" y="181.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal">μ + σ⊙ε</text>
+<rect x="883.0" y="130.0" width="110.0" height="70.0" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4" opacity="1"/>
+<text x="938.0" y="161.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#1f2937" text-anchor="middle" font-weight="bold">解码器</text>
+<text x="938.0" y="178.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal">p(x|z)</text>
+<rect x="1023.0" y="140.0" width="70.0" height="50.0" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.4" opacity="1"/>
+<text x="1058.0" y="161.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="bold">x′</text>
+<text x="1058.0" y="181.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal">重建</text>
+<line x1="458.0" y1="165.0" x2="488.0" y2="165.0" stroke="#4b5563" stroke-width="1.6"/>
+<polygon points="488.0,165.0 480.1,169.2 480.1,160.8" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="598.0" y1="150.2" x2="633.0" y2="140.8" stroke="#4b5563" stroke-width="1.6"/>
+<polygon points="633.0,140.8 626.4,146.9 624.2,138.8" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="598.0" y1="179.8" x2="633.0" y2="189.2" stroke="#4b5563" stroke-width="1.6"/>
+<polygon points="633.0,189.2 624.2,191.2 626.4,183.1" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="713.0" y1="140.8" x2="758.0" y2="152.9" stroke="#4b5563" stroke-width="1.6"/>
+<polygon points="758.0,152.9 749.2,154.9 751.4,146.7" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="713.0" y1="189.2" x2="758.0" y2="177.1" stroke="#4b5563" stroke-width="1.6"/>
+<polygon points="758.0,177.1 751.4,183.3 749.2,175.1" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="799.2" y1="220.0" x2="801.3" y2="190.0" stroke="#4b5563" stroke-width="1.6"/>
+<polygon points="801.3,190.0 805.0,198.2 796.5,197.6" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="848.0" y1="165.0" x2="883.0" y2="165.0" stroke="#4b5563" stroke-width="1.6"/>
+<polygon points="883.0,165.0 875.1,169.2 875.1,160.8" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="993.0" y1="165.0" x2="1023.0" y2="165.0" stroke="#4b5563" stroke-width="1.6"/>
+<polygon points="1023.0,165.0 1015.1,169.2 1015.1,160.8" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="673.0" y="286.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="normal">KL 项只看 μ、σ：把它们拉向 0、1</text>
+<text x="948.0" y="230.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#7c3aed" text-anchor="middle" font-weight="normal">重建项：x′ 要像 x</text>
+<text x="388.0" y="320.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="start" font-weight="bold">KL(N(μ, σ²) ‖ N(0, 1)) 一维的几个数</text>
+<text x="423.0" y="342.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="bold">μ</text>
+<text x="493.0" y="342.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="bold">σ</text>
+<text x="573.0" y="342.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="bold">KL</text>
+<text x="728.0" y="342.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="bold">说明</text>
+<rect x="390.0" y="350.0" width="66.0" height="26.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<text x="423.0" y="367.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">0</text>
+<rect x="460.0" y="350.0" width="66.0" height="26.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<text x="493.0" y="367.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">1</text>
+<rect x="530.0" y="350.0" width="86.0" height="26.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<text x="573.0" y="367.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">0.000</text>
+<rect x="620.0" y="350.0" width="216.0" height="26.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<text x="728.0" y="367.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">正好是标准正态，不罚</text>
+<rect x="390.0" y="380.0" width="66.0" height="26.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<text x="423.0" y="397.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">1</text>
+<rect x="460.0" y="380.0" width="66.0" height="26.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<text x="493.0" y="397.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">1</text>
+<rect x="530.0" y="380.0" width="86.0" height="26.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<text x="573.0" y="397.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">0.500</text>
+<rect x="620.0" y="380.0" width="216.0" height="26.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<text x="728.0" y="397.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">偏了 1：罚 ½μ²</text>
+<rect x="390.0" y="410.0" width="66.0" height="26.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<text x="423.0" y="427.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">0</text>
+<rect x="460.0" y="410.0" width="66.0" height="26.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<text x="493.0" y="427.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">0.5</text>
+<rect x="530.0" y="410.0" width="86.0" height="26.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<text x="573.0" y="427.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">0.318</text>
+<rect x="620.0" y="410.0" width="216.0" height="26.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<text x="728.0" y="427.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">太窄（太确定）也罚</text>
+<rect x="390.0" y="440.0" width="66.0" height="26.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<text x="423.0" y="457.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">2</text>
+<rect x="460.0" y="440.0" width="66.0" height="26.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<text x="493.0" y="457.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">0.3</text>
+<rect x="530.0" y="440.0" width="86.0" height="26.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<text x="573.0" y="457.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">2.749</text>
+<rect x="620.0" y="440.0" width="216.0" height="26.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<text x="728.0" y="457.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">又偏又窄：罚得多</text>
+<text x="868.0" y="320.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="start" font-weight="bold">潜空间（示意）</text>
+<circle cx="978.0" cy="440.0" r="90" fill="#f9fafb" stroke="#6b7280" stroke-width="1.2"/>
+<text x="978.0" y="548.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal">灰圈：先验 N(0, I) 的 2σ 范围</text>
+<ellipse cx="943" cy="420" rx="30" ry="18" fill="#2563eb" fill-opacity="0.25" stroke="#2563eb"/>
+<text x="943.0" y="424.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#2563eb" text-anchor="middle" font-weight="bold">数字 1</text>
+<ellipse cx="1008" cy="415" rx="26" ry="22" fill="#ea580c" fill-opacity="0.25" stroke="#ea580c"/>
+<text x="1008.0" y="419.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#ea580c" text-anchor="middle" font-weight="bold">数字 7</text>
+<ellipse cx="978" cy="475" rx="34" ry="20" fill="#16a34a" fill-opacity="0.25" stroke="#16a34a"/>
+<text x="978.0" y="479.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#16a34a" text-anchor="middle" font-weight="bold">数字 0</text>
+<text x="868.0" y="570.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">各类的分布挨在一起又不重叠，</text>
+<text x="868.0" y="588.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">中间的点解码出来是&quot;过渡形态&quot;。</text>
+</svg>

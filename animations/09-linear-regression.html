@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>线性回归与梯度下降</title><link rel="stylesheet" href="anim.css">
+<style>svg text.cap{font-size:15px;font-weight:500}svg text.num{font-size:15px;font-weight:600}svg text.s{font-size:12px}</style></head>
+<body><main>
+<h1>09 · 线性回归：沿着梯度往下走，直线一步步转到位</h1>
+<p class="sub">一图流静态图：<a href="../figures/09-linear-regression.png">09-linear-regression.png</a>（返回目录）。左边是 20 个数据点和当前的直线 ŷ = w·x + b，右边是损失随步数的变化（对数刻度）。拖“学习率”：0.05 稳稳收敛，0.13 超过稳定上限，每一步都冲过头、越来越远。</p>
+<div class="panel"><svg id="sv" viewBox="0 0 680 360"></svg></div>
+<div class="row"><button id="play">▶ 播放</button><button id="step">→ 单步</button><button id="reset">↺ 从头开始</button></div>
+<div class="row"><label for="lr">学习率 η</label><select id="lr"><option value="0.01">0.01（慢）</option><option value="0.05">0.05</option><option value="0.13">0.13（发散）</option></select><label for="st">第几步</label><input type="range" id="st" min="0" max="60" step="1" value="0"><span id="stv">0</span></div>
+<p class="note">看点：① 第 1 步 w 就从 0 跳到 2 附近——一开始梯度很大；② b 收敛得比 w 慢（它的梯度不乘 x）；③ 学习率 0.13 时损失每步变大，直线来回翻转：步子比山谷还宽。</p>
+</main>
+<script src="anim.js"></script>
+<script>
+const sv=$('sv');
+function R(x,y,w,h,col,op){return el('rect',{x,y,width:Math.max(w,1),height:Math.max(h,1),rx:3,fill:col,opacity:op??.75},sv)}
+function T(s,x,y,a,c){return txt(s,{x,y,'text-anchor':a||'start',class:c||'m'},sv)}
+function C(x,y,r,col,op){return el('circle',{cx:x,cy:y,r,fill:col,opacity:op??.8},sv)}
+function L(x1,y1,x2,y2,col,w,dash){return el('line',{x1,y1,x2,y2,stroke:col,'stroke-width':w||1.5,'stroke-dasharray':dash||''},sv)}
+function P(pts,col,w,dash){return el('polyline',{points:pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' '),fill:'none',stroke:col,'stroke-width':w||2,'stroke-dasharray':dash||'','stroke-linejoin':'round'},sv)}
+function AR(x1,y1,x2,y2,col,w){L(x1,y1,x2,y2,col,w||1.8);const a=Math.atan2(y2-y1,x2-x1),h=7;el('polygon',{points:[[x2,y2],[x2-h*Math.cos(a-0.45),y2-h*Math.sin(a-0.45)],[x2-h*Math.cos(a+0.45),y2-h*Math.sin(a+0.45)]].map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' '),fill:col},sv)}
+function cap(s){T(s,340,24,'middle','cap')}
+function PM(x0,y0,w,h,xr,yr){return (x,y)=>[x0+(x-xr[0])/(xr[1]-xr[0])*w,y0+h-(y-yr[0])/(yr[1]-yr[0])*h]}
+function CL(m,x0,y0,w,h){return (a,b)=>{const q=m(a,b);return[Math.min(Math.max(q[0],x0),x0+w),Math.min(Math.max(q[1],y0),y0+h)]}}
+function frame(x0,y0,w,h){el('rect',{x:x0,y:y0,width:w,height:h,fill:'none',stroke:'var(--line)','stroke-width':1},sv)}
+const BETA=[],AB=[];{let a=1;for(let i=0;i<1000;i++){const b=1e-4+(0.02-1e-4)*i/999;BETA.push(b);a*=1-b;AB.push(a)}}
+const abar=t=>t<=0?1:AB[Math.min(Math.round(t),1000)-1];
+function spiral(n,s){seed(s||5);const p=[];for(let i=0;i<n;i++){const th=1.5*Math.PI*(1+2*rnd());p.push([th*Math.cos(th)/10,th*Math.sin(th)/10])}return p}
+function noise(n,s){seed(s||9);const p=[];for(let i=0;i<n;i++)p.push([gauss(),gauss()]);return p}
+const MEMO={};function memo(k,f){if(!(k in MEMO))MEMO[k]=f();return MEMO[k]}
+const GET=ids=>ids.map(i=>{const e=$(i);return e.type==='checkbox'?+e.checked:+e.value});
+function SET(ids,v){ids.forEach((i,k)=>{const e=$(i);if(e.type==='checkbox')e.checked=!!v[k];else e.value=v[k];const o=$(i+'v');if(o)o.textContent=(+v[k]).toString()})}
+const GOOD='var(--good)',BAD='var(--bad)',ACC='var(--accent)',WARM='var(--warm)',PUR='var(--purple)',TEAL='var(--teal)',MUT='var(--muted)',LINE='var(--line)',TXT='var(--text)',AMB='var(--amber)';
+function BX(x,y,w,h,s,col,op,cls){R(x,y,w,h,col,op??.35);if(s!==''&&s!=null)T(String(s),x+w/2,y+h/2+5,'middle',cls||'m')}
+function ND(x,y,s,col,op,r){r=r||16;C(x,y,r,col,op??.3);el('circle',{cx:x,cy:y,r,fill:'none',stroke:col,'stroke-width':1.6},sv);T(String(s),x,y+5,'middle','m')}
+function EDGE(x1,y1,x2,y2,col,w,r){r=r||16;const d=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/d,uy=(y2-y1)/d;L(x1+ux*r,y1+uy*r,x2-ux*r,y2-uy*r,col||LINE,w||1.5)}
+function ARE(x1,y1,x2,y2,col,w,r){r=r||16;const d=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/d,uy=(y2-y1)/d;AR(x1+ux*r,y1+uy*r,x2-ux*r,y2-uy*r,col||LINE,w)}
+function AXES(x0,y0,w,h){L(x0,y0+h,x0+w,y0+h,TXT,1);L(x0,y0,x0,y0+h,TXT,1)}
+function STEPS(n){$('st').max=n-1;return [...Array(n).keys()].map(i=>[i])}
+seed(11);const LX=[],LY=[];for(let i=0;i<20;i++){const x=5*rnd();LX.push(x);LY.push(2*x+1+0.8*gauss())}
+function run(lr,n){let w=0,b=0;const ls=[];for(let t=0;t<=n;t++){let dw=0,db=0,l=0;for(let i=0;i<20;i++){const e=w*LX[i]+b-LY[i];l+=e*e;dw+=2*e*LX[i];db+=2*e}l/=20;ls.push(l);if(t===n)return{w,b,ls,dw:dw/20,db:db/20};w-=lr*dw/20;b-=lr*db/20}}
+const IDS=['lr','st'],F=[[0.05,0],[0.05,1],[0.05,2],[0.05,3],[0.05,5],[0.05,10],[0.05,20],[0.05,40],[0.05,60],[0.01,60],[0.13,0],[0.13,2],[0.13,5],[0.13,10],[0.13,20]];
+function render(lr,st){lr=+lr;st=+st;const r=run(lr,st);const m=PM(50,60,280,240,[0,5],[-4,16]);AXES(50,60,280,240);
+ LX.forEach((x,i)=>{const p=m(x,LY[i]);C(p[0],p[1],4,ACC,.7)});const cl=CL(m,50,60,280,240);L(...cl(0,r.b),...cl(5,5*r.w+r.b),WARM,2.5);
+ T(`ŷ = ${r.w.toFixed(2)}x + ${r.b.toFixed(2)}`,60,80,'start','m');
+ const m2=PM(390,60,260,240,[0,60],[-1,4]);AXES(390,60,260,240);const pts=r.ls.map((l,t)=>m2(t,Math.log10(Math.max(l,0.1))));P(pts.map(p=>[p[0],Math.max(60,p[1])]),BAD,2);
+ [0.1,1,10,100,1000].forEach(v=>{const y=m2(0,Math.log10(v))[1];if(y>=60&&y<=300)T(String(v),384,y+4,'end','s')});T('损失（对数）',390,52,'start','s');
+ T(`损失 ${r.ls[st].toFixed(2)}，∂L/∂w = ${r.dw.toFixed(2)}，∂L/∂b = ${r.db.toFixed(2)}`,50,335,'start','m');cap(`学习率 ${lr}：第 ${st} 步`)}
+let k=0,custom=null;
+function draw(){clear(sv);const v=custom||F[k];SET(IDS,v);render(...v)}
+function reset(){k=0;custom=null;draw()}
+function next(){if(custom!==null){custom=null;draw();return true}if(k>=F.length-1)return false;k++;draw();return true}
+IDS.forEach(i=>{const e=$(i);const f=()=>{ANIM.stop();custom=GET(IDS);draw()};e.oninput=f;e.onchange=f});
+setupPlayer({captureSeed:1,reset,next},1600);
+</script><a href="https://wikieden.github.io/ai-books/" style="position:fixed;right:12px;bottom:12px;z-index:99;padding:4px 10px;border-radius:14px;background:rgba(127,127,127,.18);color:inherit;font:13px/1.6 system-ui,sans-serif;text-decoration:none">← 全部讲义书</a>
+</body></html>

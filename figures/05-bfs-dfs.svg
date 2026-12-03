@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="720" viewBox="0 0 1120 720">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">广度优先 BFS 与深度优先 DFS</text>
+<text x="16.0" y="710.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">图是编的 7 个点、7 条边；邻居按字母顺序访问。</text>
+<text x="16.0" y="54.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="bold">BFS 一圈一圈往外扩（队列），DFS 一条路走到黑再回头（栈 / 递归）</text>
+<text x="16.0" y="79.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#2563eb" text-anchor="start" font-weight="bold">核心思想</text>
+<rect x="16.0" y="85.0" width="350.0" height="68.4" rx="7" fill="#e0ecff" stroke="#2563eb" stroke-width="1" opacity="1"/>
+<text x="27.0" y="102.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">两者都是&quot;把图里能到的点全走一遍，每个点只访问一次&quot;。</text>
+<text x="27.0" y="120.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">区别只在待访问的点放在哪：先进先出的队列 → 按距离</text>
+<text x="27.0" y="138.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">分层；后进先出的栈 → 先钻到最深。</text>
+<text x="16.0" y="176.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="start" font-weight="bold">步骤</text>
+<circle cx="26.0" cy="193.4" r="9" fill="#2563eb" stroke="none" stroke-width="1.4"/>
+<text x="26.0" y="197.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">1</text>
+<text x="42.0" y="197.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">起点标记为已访问，放进容器（BFS 队列 / DFS 栈）</text>
+<circle cx="26.0" cy="217.4" r="9" fill="#2563eb" stroke="none" stroke-width="1.4"/>
+<text x="26.0" y="221.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">2</text>
+<text x="42.0" y="221.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">取出一个点 u，遍历它的邻居</text>
+<circle cx="26.0" cy="241.4" r="9" fill="#2563eb" stroke="none" stroke-width="1.4"/>
+<text x="26.0" y="245.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">3</text>
+<text x="42.0" y="245.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">没访问过的邻居：标记、记下&quot;从 u 来&quot;、放进容器</text>
+<circle cx="26.0" cy="265.4" r="9" fill="#2563eb" stroke="none" stroke-width="1.4"/>
+<text x="26.0" y="269.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">4</text>
+<text x="42.0" y="269.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">容器空了就结束；BFS 的层数就是无权图的最短距离</text>
+<text x="16.0" y="297.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#6b7280" text-anchor="start" font-weight="bold">公式 / 伪代码</text>
+<rect x="16.0" y="303.4" width="350.0" height="145.2" rx="7" fill="#f3f4f6" stroke="#6b7280" stroke-width="1" opacity="1"/>
+<text x="27.0" y="320.9" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">BFS:  q = deque([s]); seen = {s}</text>
+<text x="27.0" y="339.6" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">      while q: u = q.popleft()</text>
+<text x="27.0" y="358.4" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">        for v in adj[u]: if v not in seen:</text>
+<text x="27.0" y="377.1" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">            seen.add(v); q.append(v)</text>
+<text x="27.0" y="395.9" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">DFS:  def go(u): seen.add(u)</text>
+<text x="27.0" y="414.6" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">        for v in adj[u]:</text>
+<text x="27.0" y="433.4" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">            if v not in seen: go(v)</text>
+<text x="16.0" y="471.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#16a34a" text-anchor="start" font-weight="bold">复杂度</text>
+<rect x="16.0" y="477.6" width="350.0" height="50.2" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1" opacity="1"/>
+<text x="27.0" y="495.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">都是 O(V + E)：每个点进出一次，每条边看两次（无向</text>
+<text x="27.0" y="513.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">图）。BFS 空间是最宽那层，DFS 是最深那条路径。</text>
+<text x="16.0" y="550.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#dc2626" text-anchor="start" font-weight="bold">易错点</text>
+<rect x="16.0" y="556.9" width="350.0" height="86.5" rx="7" fill="#fee2e2" stroke="#dc2626" stroke-width="1" opacity="1"/>
+<text x="27.0" y="574.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">一定要在&quot;放进队列时&quot;就标记已访问，等弹出时再标记，</text>
+<text x="27.0" y="592.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">同一个点会被放进队列好几次。递归 DFS 图很深时会栈</text>
+<text x="27.0" y="610.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">溢出，改成显式栈。带权图的最短路要用 Dijkstra（第</text>
+<text x="27.0" y="628.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">6 张），BFS 不行。</text>
+<line x1="370.0" y1="66.0" x2="370.0" y2="690.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="446.4" y1="241.3" x2="488.8" y2="201.5" stroke="#ea580c" stroke-width="2.6"/>
+<line x1="446.4" y1="268.7" x2="488.8" y2="308.5" stroke="#ea580c" stroke-width="2.6"/>
+<line x1="522.7" y1="182.6" x2="561.5" y2="172.0" stroke="#ea580c" stroke-width="2.6"/>
+<line x1="518.5" y1="200.9" x2="565.7" y2="241.9" stroke="#ea580c" stroke-width="2.6"/>
+<line x1="522.7" y1="327.4" x2="561.5" y2="338.0" stroke="#ea580c" stroke-width="2.6"/>
+<line x1="580.8" y1="275.0" x2="580.8" y2="323.2" stroke="#d1d5db" stroke-width="1.4"/>
+<line x1="600.8" y1="166.8" x2="644.3" y2="166.8" stroke="#ea580c" stroke-width="2.6"/>
+<circle cx="431.8" cy="255.0" r="20" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+<text x="431.8" y="259.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">A</text>
+<rect x="407.3" y="219.0" width="49.1" height="16.0" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="431.8" y="230.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#ea580c" text-anchor="middle" font-weight="normal">第 1 个</text>
+<circle cx="503.4" cy="187.8" r="20" fill="#e0ecff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="503.4" y="192.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">B</text>
+<rect x="478.8" y="151.8" width="49.1" height="16.0" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="503.4" y="163.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#2563eb" text-anchor="middle" font-weight="normal">第 2 个</text>
+<circle cx="503.4" cy="322.2" r="20" fill="#e0ecff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="503.4" y="326.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">C</text>
+<rect x="478.8" y="286.2" width="49.1" height="16.0" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="503.4" y="297.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#2563eb" text-anchor="middle" font-weight="normal">第 3 个</text>
+<circle cx="580.8" cy="166.8" r="20" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+<text x="580.8" y="171.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">D</text>
+<rect x="556.3" y="130.8" width="49.1" height="16.0" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="580.8" y="142.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#16a34a" text-anchor="middle" font-weight="normal">第 4 个</text>
+<circle cx="580.8" cy="255.0" r="20" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+<text x="580.8" y="259.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">E</text>
+<rect x="556.3" y="219.0" width="49.1" height="16.0" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="580.8" y="230.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#16a34a" text-anchor="middle" font-weight="normal">第 5 个</text>
+<circle cx="580.8" cy="343.2" r="20" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+<text x="580.8" y="347.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">F</text>
+<rect x="556.3" y="307.2" width="49.1" height="16.0" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="580.8" y="318.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#16a34a" text-anchor="middle" font-weight="normal">第 6 个</text>
+<circle cx="664.3" cy="166.8" r="20" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="664.3" y="171.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">G</text>
+<rect x="639.7" y="130.8" width="49.1" height="16.0" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="664.3" y="142.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#7c3aed" text-anchor="middle" font-weight="normal">第 7 个</text>
+<text x="557.0" y="116.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#1f2937" text-anchor="middle" font-weight="bold">BFS：同一层同一种颜色</text>
+<line x1="824.4" y1="241.3" x2="866.8" y2="201.5" stroke="#ea580c" stroke-width="2.6"/>
+<line x1="824.4" y1="268.7" x2="866.8" y2="308.5" stroke="#d1d5db" stroke-width="1.4"/>
+<line x1="900.7" y1="182.6" x2="939.5" y2="172.0" stroke="#ea580c" stroke-width="2.6"/>
+<line x1="896.5" y1="200.9" x2="943.7" y2="241.9" stroke="#ea580c" stroke-width="2.6"/>
+<line x1="900.7" y1="327.4" x2="939.5" y2="338.0" stroke="#ea580c" stroke-width="2.6"/>
+<line x1="958.8" y1="275.0" x2="958.8" y2="323.2" stroke="#ea580c" stroke-width="2.6"/>
+<line x1="978.8" y1="166.8" x2="1022.3" y2="166.8" stroke="#ea580c" stroke-width="2.6"/>
+<circle cx="809.8" cy="255.0" r="20" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+<text x="809.8" y="259.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">A</text>
+<rect x="785.3" y="219.0" width="49.1" height="16.0" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="809.8" y="230.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#ea580c" text-anchor="middle" font-weight="normal">第 1 个</text>
+<circle cx="881.4" cy="187.8" r="20" fill="#ffffff" stroke="#9ca3af" stroke-width="1.6"/>
+<text x="881.4" y="192.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">B</text>
+<rect x="856.8" y="151.8" width="49.1" height="16.0" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="881.4" y="163.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#9ca3af" text-anchor="middle" font-weight="normal">第 2 个</text>
+<circle cx="881.4" cy="322.2" r="20" fill="#ffffff" stroke="#9ca3af" stroke-width="1.6"/>
+<text x="881.4" y="326.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">C</text>
+<rect x="856.8" y="286.2" width="49.1" height="16.0" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="881.4" y="297.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#9ca3af" text-anchor="middle" font-weight="normal">第 7 个</text>
+<circle cx="958.8" cy="166.8" r="20" fill="#ffffff" stroke="#9ca3af" stroke-width="1.6"/>
+<text x="958.8" y="171.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">D</text>
+<rect x="934.3" y="130.8" width="49.1" height="16.0" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="958.8" y="142.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#9ca3af" text-anchor="middle" font-weight="normal">第 3 个</text>
+<circle cx="958.8" cy="255.0" r="20" fill="#ffffff" stroke="#9ca3af" stroke-width="1.6"/>
+<text x="958.8" y="259.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">E</text>
+<rect x="934.3" y="219.0" width="49.1" height="16.0" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="958.8" y="230.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#9ca3af" text-anchor="middle" font-weight="normal">第 5 个</text>
+<circle cx="958.8" cy="343.2" r="20" fill="#ffffff" stroke="#9ca3af" stroke-width="1.6"/>
+<text x="958.8" y="347.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">F</text>
+<rect x="934.3" y="307.2" width="49.1" height="16.0" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="958.8" y="318.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#9ca3af" text-anchor="middle" font-weight="normal">第 6 个</text>
+<circle cx="1042.3" cy="166.8" r="20" fill="#ffffff" stroke="#9ca3af" stroke-width="1.6"/>
+<text x="1042.3" y="171.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">G</text>
+<rect x="1017.7" y="130.8" width="49.1" height="16.0" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="1042.3" y="142.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#9ca3af" text-anchor="middle" font-weight="normal">第 4 个</text>
+<text x="935.0" y="116.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#1f2937" text-anchor="middle" font-weight="bold">DFS：沿橙色边一路钻到底</text>
+<rect x="408.0" y="415.0" width="16.0" height="16.0" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2" opacity="1"/>
+<text x="430.0" y="428.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">距离 0</text>
+<rect x="504.0" y="415.0" width="16.0" height="16.0" rx="4" fill="#e0ecff" stroke="#2563eb" stroke-width="1.2" opacity="1"/>
+<text x="526.0" y="428.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">距离 1</text>
+<rect x="600.0" y="415.0" width="16.0" height="16.0" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2" opacity="1"/>
+<text x="622.0" y="428.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">距离 2</text>
+<rect x="696.0" y="415.0" width="16.0" height="16.0" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.2" opacity="1"/>
+<text x="718.0" y="428.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">距离 3</text>
+<text x="388.0" y="461.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="start" font-weight="bold">访问顺序</text>
+<text x="498.0" y="499.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="normal">BFS（队列）</text>
+<rect x="512.0" y="477.0" width="48.0" height="34.0" rx="4" fill="#e0ecff" stroke="#2563eb" stroke-width="1.2" opacity="1"/>
+<text x="536.0" y="498.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">A</text>
+<rect x="570.0" y="477.0" width="48.0" height="34.0" rx="4" fill="#e0ecff" stroke="#2563eb" stroke-width="1.2" opacity="1"/>
+<text x="594.0" y="498.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">B</text>
+<line x1="560.0" y1="494.0" x2="569.0" y2="494.0" stroke="#6b7280" stroke-width="1"/>
+<polygon points="569.0,494.0 561.1,498.2 561.1,489.8" fill="#6b7280" stroke="#6b7280" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="628.0" y="477.0" width="48.0" height="34.0" rx="4" fill="#e0ecff" stroke="#2563eb" stroke-width="1.2" opacity="1"/>
+<text x="652.0" y="498.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">C</text>
+<line x1="618.0" y1="494.0" x2="627.0" y2="494.0" stroke="#6b7280" stroke-width="1"/>
+<polygon points="627.0,494.0 619.1,498.2 619.1,489.8" fill="#6b7280" stroke="#6b7280" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="686.0" y="477.0" width="48.0" height="34.0" rx="4" fill="#e0ecff" stroke="#2563eb" stroke-width="1.2" opacity="1"/>
+<text x="710.0" y="498.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">D</text>
+<line x1="676.0" y1="494.0" x2="685.0" y2="494.0" stroke="#6b7280" stroke-width="1"/>
+<polygon points="685.0,494.0 677.1,498.2 677.1,489.8" fill="#6b7280" stroke="#6b7280" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="744.0" y="477.0" width="48.0" height="34.0" rx="4" fill="#e0ecff" stroke="#2563eb" stroke-width="1.2" opacity="1"/>
+<text x="768.0" y="498.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">E</text>
+<line x1="734.0" y1="494.0" x2="743.0" y2="494.0" stroke="#6b7280" stroke-width="1"/>
+<polygon points="743.0,494.0 735.1,498.2 735.1,489.8" fill="#6b7280" stroke="#6b7280" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="802.0" y="477.0" width="48.0" height="34.0" rx="4" fill="#e0ecff" stroke="#2563eb" stroke-width="1.2" opacity="1"/>
+<text x="826.0" y="498.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">F</text>
+<line x1="792.0" y1="494.0" x2="801.0" y2="494.0" stroke="#6b7280" stroke-width="1"/>
+<polygon points="801.0,494.0 793.1,498.2 793.1,489.8" fill="#6b7280" stroke="#6b7280" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="860.0" y="477.0" width="48.0" height="34.0" rx="4" fill="#e0ecff" stroke="#2563eb" stroke-width="1.2" opacity="1"/>
+<text x="884.0" y="498.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">G</text>
+<line x1="850.0" y1="494.0" x2="859.0" y2="494.0" stroke="#6b7280" stroke-width="1"/>
+<polygon points="859.0,494.0 851.1,498.2 851.1,489.8" fill="#6b7280" stroke="#6b7280" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="498.0" y="549.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="normal">DFS（递归）</text>
+<rect x="512.0" y="527.0" width="48.0" height="34.0" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2" opacity="1"/>
+<text x="536.0" y="548.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">A</text>
+<rect x="570.0" y="527.0" width="48.0" height="34.0" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2" opacity="1"/>
+<text x="594.0" y="548.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">B</text>
+<line x1="560.0" y1="544.0" x2="569.0" y2="544.0" stroke="#6b7280" stroke-width="1"/>
+<polygon points="569.0,544.0 561.1,548.2 561.1,539.8" fill="#6b7280" stroke="#6b7280" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="628.0" y="527.0" width="48.0" height="34.0" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2" opacity="1"/>
+<text x="652.0" y="548.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">D</text>
+<line x1="618.0" y1="544.0" x2="627.0" y2="544.0" stroke="#6b7280" stroke-width="1"/>
+<polygon points="627.0,544.0 619.1,548.2 619.1,539.8" fill="#6b7280" stroke="#6b7280" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="686.0" y="527.0" width="48.0" height="34.0" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2" opacity="1"/>
+<text x="710.0" y="548.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">G</text>
+<line x1="676.0" y1="544.0" x2="685.0" y2="544.0" stroke="#6b7280" stroke-width="1"/>
+<polygon points="685.0,544.0 677.1,548.2 677.1,539.8" fill="#6b7280" stroke="#6b7280" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="744.0" y="527.0" width="48.0" height="34.0" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2" opacity="1"/>
+<text x="768.0" y="548.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">E</text>
+<line x1="734.0" y1="544.0" x2="743.0" y2="544.0" stroke="#6b7280" stroke-width="1"/>
+<polygon points="743.0,544.0 735.1,548.2 735.1,539.8" fill="#6b7280" stroke="#6b7280" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="802.0" y="527.0" width="48.0" height="34.0" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2" opacity="1"/>
+<text x="826.0" y="548.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">F</text>
+<line x1="792.0" y1="544.0" x2="801.0" y2="544.0" stroke="#6b7280" stroke-width="1"/>
+<polygon points="801.0,544.0 793.1,548.2 793.1,539.8" fill="#6b7280" stroke="#6b7280" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="860.0" y="527.0" width="48.0" height="34.0" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2" opacity="1"/>
+<text x="884.0" y="548.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">C</text>
+<line x1="850.0" y1="544.0" x2="859.0" y2="544.0" stroke="#6b7280" stroke-width="1"/>
+<polygon points="859.0,544.0 851.1,548.2 851.1,539.8" fill="#6b7280" stroke="#6b7280" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="388.0" y="589.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="start" font-weight="bold">什么时候用哪个</text>
+<rect x="388.0" y="603.0" width="56.0" height="32.0" rx="4" fill="#e0ecff" stroke="#2563eb" stroke-width="1.2" opacity="1"/>
+<text x="416.0" y="623.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">BFS</text>
+<text x="456.0" y="624.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">无权图最短路、按层处理（树的层序遍历）、最少步数类题目（迷宫、单词接龙）</text>
+<rect x="388.0" y="643.0" width="56.0" height="32.0" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2" opacity="1"/>
+<text x="416.0" y="663.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">DFS</text>
+<text x="456.0" y="664.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">连通分量、环检测、拓扑排序、回溯枚举（排列组合、N 皇后）、树的前中后序</text>
+</svg>

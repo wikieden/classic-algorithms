@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>扩散模型</title><link rel="stylesheet" href="anim.css">
+<style>svg text.cap{font-size:15px;font-weight:500}svg text.num{font-size:15px;font-weight:600}svg text.s{font-size:12px}</style></head>
+<body><main>
+<h1>31 · 扩散前向过程：一步直接算出任意 t 时刻的加噪结果</h1>
+<p class="sub">一图流静态图：<a href="../figures/31-diffusion.png">31-diffusion.png</a>（返回目录）。400 个点组成螺旋（x₀）。拖 t：xₜ = √ᾱₜ·x₀ + √(1 − ᾱₜ)·ε，ε 是固定的一份噪声。右边是信号系数 √ᾱₜ（蓝）和噪声系数 √(1 − ᾱₜ)（红）随 t 的变化。生成就是把这个过程倒着走。</p>
+<div class="panel"><svg id="sv" viewBox="0 0 680 360"></svg></div>
+<div class="row"><button id="play">▶ 播放</button><button id="step">→ 单步</button><button id="reset">↺ 从头开始</button></div>
+<div class="row"><label for="t">时刻 t</label><input type="range" id="t" min="0" max="1000" step="10" value="0"><span id="tv">0</span></div>
+<p class="note">看点：① t 很小时螺旋只是变“毛”了一点；② t ≈ 260 时信号和噪声的方差各占一半，形状已经看不清；③ t = 1000 时几乎是纯正态分布——生成模型就是从这里出发，一步步学着把噪声减回去。</p>
+</main>
+<script src="anim.js"></script>
+<script>
+const sv=$('sv');
+function R(x,y,w,h,col,op){return el('rect',{x,y,width:Math.max(w,1),height:Math.max(h,1),rx:3,fill:col,opacity:op??.75},sv)}
+function T(s,x,y,a,c){return txt(s,{x,y,'text-anchor':a||'start',class:c||'m'},sv)}
+function C(x,y,r,col,op){return el('circle',{cx:x,cy:y,r,fill:col,opacity:op??.8},sv)}
+function L(x1,y1,x2,y2,col,w,dash){return el('line',{x1,y1,x2,y2,stroke:col,'stroke-width':w||1.5,'stroke-dasharray':dash||''},sv)}
+function P(pts,col,w,dash){return el('polyline',{points:pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' '),fill:'none',stroke:col,'stroke-width':w||2,'stroke-dasharray':dash||'','stroke-linejoin':'round'},sv)}
+function AR(x1,y1,x2,y2,col,w){L(x1,y1,x2,y2,col,w||1.8);const a=Math.atan2(y2-y1,x2-x1),h=7;el('polygon',{points:[[x2,y2],[x2-h*Math.cos(a-0.45),y2-h*Math.sin(a-0.45)],[x2-h*Math.cos(a+0.45),y2-h*Math.sin(a+0.45)]].map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' '),fill:col},sv)}
+function cap(s){T(s,340,24,'middle','cap')}
+function PM(x0,y0,w,h,xr,yr){return (x,y)=>[x0+(x-xr[0])/(xr[1]-xr[0])*w,y0+h-(y-yr[0])/(yr[1]-yr[0])*h]}
+function CL(m,x0,y0,w,h){return (a,b)=>{const q=m(a,b);return[Math.min(Math.max(q[0],x0),x0+w),Math.min(Math.max(q[1],y0),y0+h)]}}
+function frame(x0,y0,w,h){el('rect',{x:x0,y:y0,width:w,height:h,fill:'none',stroke:'var(--line)','stroke-width':1},sv)}
+const BETA=[],AB=[];{let a=1;for(let i=0;i<1000;i++){const b=1e-4+(0.02-1e-4)*i/999;BETA.push(b);a*=1-b;AB.push(a)}}
+const abar=t=>t<=0?1:AB[Math.min(Math.round(t),1000)-1];
+function spiral(n,s){seed(s||5);const p=[];for(let i=0;i<n;i++){const th=1.5*Math.PI*(1+2*rnd());p.push([th*Math.cos(th)/10,th*Math.sin(th)/10])}return p}
+function noise(n,s){seed(s||9);const p=[];for(let i=0;i<n;i++)p.push([gauss(),gauss()]);return p}
+const MEMO={};function memo(k,f){if(!(k in MEMO))MEMO[k]=f();return MEMO[k]}
+const GET=ids=>ids.map(i=>{const e=$(i);return e.type==='checkbox'?+e.checked:+e.value});
+function SET(ids,v){ids.forEach((i,k)=>{const e=$(i);if(e.type==='checkbox')e.checked=!!v[k];else e.value=v[k];const o=$(i+'v');if(o)o.textContent=(+v[k]).toString()})}
+const GOOD='var(--good)',BAD='var(--bad)',ACC='var(--accent)',WARM='var(--warm)',PUR='var(--purple)',TEAL='var(--teal)',MUT='var(--muted)',LINE='var(--line)',TXT='var(--text)',AMB='var(--amber)';
+function BX(x,y,w,h,s,col,op,cls){R(x,y,w,h,col,op??.35);if(s!==''&&s!=null)T(String(s),x+w/2,y+h/2+5,'middle',cls||'m')}
+function ND(x,y,s,col,op,r){r=r||16;C(x,y,r,col,op??.3);el('circle',{cx:x,cy:y,r,fill:'none',stroke:col,'stroke-width':1.6},sv);T(String(s),x,y+5,'middle','m')}
+function EDGE(x1,y1,x2,y2,col,w,r){r=r||16;const d=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/d,uy=(y2-y1)/d;L(x1+ux*r,y1+uy*r,x2-ux*r,y2-uy*r,col||LINE,w||1.5)}
+function ARE(x1,y1,x2,y2,col,w,r){r=r||16;const d=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/d,uy=(y2-y1)/d;AR(x1+ux*r,y1+uy*r,x2-ux*r,y2-uy*r,col||LINE,w)}
+function AXES(x0,y0,w,h){L(x0,y0+h,x0+w,y0+h,TXT,1);L(x0,y0,x0,y0+h,TXT,1)}
+function STEPS(n){$('st').max=n-1;return [...Array(n).keys()].map(i=>[i])}
+seed(31);const SX=[],SE=[];for(let i=0;i<400;i++){const th=1.5*Math.PI*(1+2*rnd());SX.push([th*Math.cos(th)/10,th*Math.sin(th)/10]);SE.push([gauss(),gauss()])}
+const IDS=['t'],F=[[0],[10],[30],[60],[100],[200],[300],[500],[700],[1000]];
+function render(t){t=+t;const a=t?AB[t-1]:1,sa=Math.sqrt(a),sn=Math.sqrt(1-a);const m=PM(40,50,280,280,[-3,3],[-3,3]);frame(40,50,280,280);
+ SX.forEach((p,i)=>{const x=sa*p[0]+sn*SE[i][0],y=sa*p[1]+sn*SE[i][1];if(Math.abs(x)<3&&Math.abs(y)<3){const q=m(x,y);C(q[0],q[1],2.2,t<900?ACC:MUT,.7)}});
+ const m2=PM(380,70,260,200,[0,1000],[0,1]);AXES(380,70,260,200);const ts=[];for(let s=1;s<=1000;s+=10)ts.push(s);P(ts.map(s=>m2(s,Math.sqrt(AB[s-1]))),ACC,2.2);P(ts.map(s=>m2(s,Math.sqrt(1-AB[s-1]))),BAD,2.2);
+ const xt=m2(t,0)[0];L(xt,70,xt,270,WARM,1.5,'4 3');T('0',380,288,'middle','s');T('1000',640,288,'middle','s');
+ T(`√ᾱ = ${sa.toFixed(3)}`,380,310,'start','m');T(`√(1−ᾱ) = ${sn.toFixed(3)}`,520,310,'start','m');cap(`t = ${t}`)}
+let k=0,custom=null;
+function draw(){clear(sv);const v=custom||F[k];SET(IDS,v);render(...v)}
+function reset(){k=0;custom=null;draw()}
+function next(){if(custom!==null){custom=null;draw();return true}if(k>=F.length-1)return false;k++;draw();return true}
+IDS.forEach(i=>{const e=$(i);const f=()=>{ANIM.stop();custom=GET(IDS);draw()};e.oninput=f;e.onchange=f});
+setupPlayer({captureSeed:1,reset,next},1600);
+</script><a href="https://wikieden.github.io/ai-books/" style="position:fixed;right:12px;bottom:12px;z-index:99;padding:4px 10px;border-radius:14px;background:rgba(127,127,127,.18);color:inherit;font:13px/1.6 system-ui,sans-serif;text-decoration:none">← 全部讲义书</a>
+</body></html>

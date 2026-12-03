@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="720" viewBox="0 0 1120 720">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">逻辑回归 Logistic Regression</text>
+<text x="16.0" y="710.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">数据是编的两团高斯点（各 25 个，np.random.default_rng(1)）；学习率 0.1，2000 步全批量梯度下降。</text>
+<text x="16.0" y="54.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="bold">线性打分 z = w·x + b，用 sigmoid 压成 0–1 的概率，交叉熵当损失</text>
+<text x="16.0" y="79.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#2563eb" text-anchor="start" font-weight="bold">核心思想</text>
+<rect x="16.0" y="85.0" width="350.0" height="86.5" rx="7" fill="#e0ecff" stroke="#2563eb" stroke-width="1" opacity="1"/>
+<text x="27.0" y="102.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">名字叫回归，其实是二分类。σ(z) = 1/(1+e⁻ᶻ) 把任</text>
+<text x="27.0" y="120.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">意实数变成概率；z = 0 的那条线（面）就是决策边界。</text>
+<text x="27.0" y="138.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">损失用交叉熵：预测得越自信却越错，罚得越狠。梯度形</text>
+<text x="27.0" y="156.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">式出奇地简单：(p − y)·x。</text>
+<text x="16.0" y="194.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="start" font-weight="bold">步骤</text>
+<circle cx="26.0" cy="211.5" r="9" fill="#2563eb" stroke="none" stroke-width="1.4"/>
+<text x="26.0" y="215.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">1</text>
+<text x="42.0" y="215.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">打分：z = w·x + b（和线性回归一样）</text>
+<circle cx="26.0" cy="235.5" r="9" fill="#2563eb" stroke="none" stroke-width="1.4"/>
+<text x="26.0" y="239.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">2</text>
+<text x="42.0" y="239.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">变概率：p = σ(z) = P(y = 1 | x)</text>
+<circle cx="26.0" cy="259.5" r="9" fill="#2563eb" stroke="none" stroke-width="1.4"/>
+<text x="26.0" y="263.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">3</text>
+<text x="42.0" y="263.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">算损失：交叉熵 L = −[y·log p +</text>
+<text x="42.0" y="281.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">(1−y)·log(1−p)]</text>
+<circle cx="26.0" cy="301.5" r="9" fill="#2563eb" stroke="none" stroke-width="1.4"/>
+<text x="26.0" y="305.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">4</text>
+<text x="42.0" y="305.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">梯度下降：∂L/∂w = (p − y)·x，更新 w；预测时 p</text>
+<text x="42.0" y="323.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">&gt; 0.5 判为 1</text>
+<text x="16.0" y="351.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#6b7280" text-anchor="start" font-weight="bold">公式 / 伪代码</text>
+<rect x="16.0" y="357.5" width="350.0" height="107.8" rx="7" fill="#f3f4f6" stroke="#6b7280" stroke-width="1" opacity="1"/>
+<text x="27.0" y="375.0" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">p = σ(w·x + b),  σ(z) = 1 / (1 + e^(-z))</text>
+<text x="27.0" y="393.8" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">L = -mean(y log p + (1-y) log(1-p))</text>
+<text x="27.0" y="412.5" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">∂L/∂w = mean((p - y)·x)</text>
+<text x="27.0" y="431.2" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">∂L/∂b = mean(p - y)</text>
+<text x="27.0" y="450.0" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">边界: w·x + b = 0</text>
+<text x="16.0" y="488.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#16a34a" text-anchor="start" font-weight="bold">复杂度</text>
+<rect x="16.0" y="494.2" width="350.0" height="50.2" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1" opacity="1"/>
+<text x="27.0" y="511.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">训练每步 O(n·d)，预测 O(d)。损失是凸的，梯度下降</text>
+<text x="27.0" y="529.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">一定找到全局最优（数据线性可分时 w 会一直变大）。</text>
+<text x="16.0" y="567.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#dc2626" text-anchor="start" font-weight="bold">易错点</text>
+<rect x="16.0" y="573.5" width="350.0" height="86.5" rx="7" fill="#fee2e2" stroke="#dc2626" stroke-width="1" opacity="1"/>
+<text x="27.0" y="591.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">别用 MSE 当分类损失：配 sigmoid 后不是凸的，而且</text>
+<text x="27.0" y="609.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">在错得离谱的地方梯度反而很小。线性可分时要加 L2</text>
+<text x="27.0" y="627.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">正则，否则 ‖w‖ 发散。多分类把 sigmoid 换成</text>
+<text x="27.0" y="645.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">softmax（第 20 张的 attention 也用它）。</text>
+<line x1="370.0" y1="66.0" x2="370.0" y2="690.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="388.0" y="78.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="start" font-weight="bold">左：sigmoid 把打分变成概率；右：学到的决策边界和概率等高线</text>
+<line x1="438.0" y1="310.0" x2="698.0" y2="310.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="432.0" y="314.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">0</text>
+<line x1="438.0" y1="210.0" x2="698.0" y2="210.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="432.0" y="214.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">0.5</text>
+<line x1="438.0" y1="110.0" x2="698.0" y2="110.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="432.0" y="114.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">1</text>
+<line x1="438.0" y1="110.0" x2="438.0" y2="310.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="438.0" y="325.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">-6</text>
+<line x1="481.3" y1="110.0" x2="481.3" y2="310.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="481.3" y="325.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">-4</text>
+<line x1="524.7" y1="110.0" x2="524.7" y2="310.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="524.7" y="325.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">-2</text>
+<line x1="568.0" y1="110.0" x2="568.0" y2="310.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="568.0" y="325.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">0</text>
+<line x1="611.3" y1="110.0" x2="611.3" y2="310.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="611.3" y="325.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">2</text>
+<line x1="654.7" y1="110.0" x2="654.7" y2="310.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="654.7" y="325.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">4</text>
+<line x1="698.0" y1="110.0" x2="698.0" y2="310.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="698.0" y="325.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">6</text>
+<line x1="438.0" y1="310.0" x2="698.0" y2="310.0" stroke="#1f2937" stroke-width="1.3"/>
+<line x1="438.0" y1="110.0" x2="438.0" y2="310.0" stroke="#1f2937" stroke-width="1.3"/>
+<text x="568.0" y="342.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">z = w·x + b</text>
+<text transform="translate(398.0,210.0) rotate(-90)" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle">p = σ(z)</text>
+<polyline points="438.0,309.5 440.6,309.4 443.3,309.4 445.9,309.3 448.5,309.2 451.1,309.1 453.8,309.0 456.4,308.8 459.0,308.7 461.6,308.5 464.3,308.3 466.9,308.1 469.5,307.9 472.1,307.6 474.8,307.3 477.4,307.0 480.0,306.6 482.6,306.2 485.3,305.7 487.9,305.2 490.5,304.6 493.2,303.9 495.8,303.1 498.4,302.3 501.0,301.3 503.7,300.2 506.3,299.0 508.9,297.7 511.5,296.3 514.2,294.6 516.8,292.8 519.4,290.8 522.0,288.6 524.7,286.2 527.3,283.5 529.9,280.6 532.5,277.4 535.2,274.0 537.8,270.2 540.4,266.2 543.1,262.0 545.7,257.4 548.3,252.6 550.9,247.5 553.6,242.2 556.2,236.6 558.8,230.9 561.4,225.0 564.1,219.1 566.7,213.0 569.3,207.0 571.9,200.9 574.6,195.0 577.2,189.1 579.8,183.4 582.4,177.8 585.1,172.5 587.7,167.4 590.3,162.6 592.9,158.0 595.6,153.8 598.2,149.8 600.8,146.0 603.5,142.6 606.1,139.4 608.7,136.5 611.3,133.8 614.0,131.4 616.6,129.2 619.2,127.2 621.8,125.4 624.5,123.7 627.1,122.3 629.7,121.0 632.3,119.8 635.0,118.7 637.6,117.7 640.2,116.9 642.8,116.1 645.5,115.4 648.1,114.8 650.7,114.3 653.4,113.8 656.0,113.4 658.6,113.0 661.2,112.7 663.9,112.4 666.5,112.1 669.1,111.9 671.7,111.7 674.4,111.5 677.0,111.3 679.6,111.2 682.2,111.0 684.9,110.9 687.5,110.8 690.1,110.7 692.7,110.6 695.4,110.6 698.0,110.5" fill="none" stroke="#7c3aed" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<circle cx="524.7" cy="286.2" r="4" fill="#7c3aed" stroke="none" stroke-width="1.4"/>
+<rect x="526.7" y="268.2" width="84.6" height="16.0" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="530.7" y="279.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#7c3aed" text-anchor="start" font-weight="normal">σ(-2) = 0.12</text>
+<circle cx="568.0" cy="210.0" r="4" fill="#7c3aed" stroke="none" stroke-width="1.4"/>
+<rect x="570.0" y="192.0" width="78.2" height="16.0" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="574.0" y="203.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#7c3aed" text-anchor="start" font-weight="normal">σ(0) = 0.50</text>
+<circle cx="611.3" cy="133.8" r="4" fill="#7c3aed" stroke="none" stroke-width="1.4"/>
+<rect x="613.3" y="115.8" width="78.2" height="16.0" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="617.3" y="127.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#7c3aed" text-anchor="start" font-weight="normal">σ(2) = 0.88</text>
+<line x1="788.0" y1="370.0" x2="1048.0" y2="370.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="782.0" y="374.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">-1</text>
+<line x1="788.0" y1="326.7" x2="1048.0" y2="326.7" stroke="#e5e7eb" stroke-width="1"/>
+<text x="782.0" y="330.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">0</text>
+<line x1="788.0" y1="283.3" x2="1048.0" y2="283.3" stroke="#e5e7eb" stroke-width="1"/>
+<text x="782.0" y="287.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">1</text>
+<line x1="788.0" y1="240.0" x2="1048.0" y2="240.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="782.0" y="244.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">2</text>
+<line x1="788.0" y1="196.7" x2="1048.0" y2="196.7" stroke="#e5e7eb" stroke-width="1"/>
+<text x="782.0" y="200.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">3</text>
+<line x1="788.0" y1="153.3" x2="1048.0" y2="153.3" stroke="#e5e7eb" stroke-width="1"/>
+<text x="782.0" y="157.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">4</text>
+<line x1="788.0" y1="110.0" x2="1048.0" y2="110.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="782.0" y="114.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">5</text>
+<line x1="788.0" y1="110.0" x2="788.0" y2="370.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="788.0" y="385.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">-1</text>
+<line x1="831.3" y1="110.0" x2="831.3" y2="370.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="831.3" y="385.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">0</text>
+<line x1="874.7" y1="110.0" x2="874.7" y2="370.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="874.7" y="385.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">1</text>
+<line x1="918.0" y1="110.0" x2="918.0" y2="370.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="918.0" y="385.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">2</text>
+<line x1="961.3" y1="110.0" x2="961.3" y2="370.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="961.3" y="385.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">3</text>
+<line x1="1004.7" y1="110.0" x2="1004.7" y2="370.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="1004.7" y="385.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">4</text>
+<line x1="1048.0" y1="110.0" x2="1048.0" y2="370.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="1048.0" y="385.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">5</text>
+<line x1="788.0" y1="370.0" x2="1048.0" y2="370.0" stroke="#1f2937" stroke-width="1.3"/>
+<line x1="788.0" y1="110.0" x2="788.0" y2="370.0" stroke="#1f2937" stroke-width="1.3"/>
+<text x="918.0" y="402.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">x₁</text>
+<text transform="translate(748.0,240.0) rotate(-90)" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle">x₂</text>
+<polyline points="788.0,162.9 983.3,370.0" fill="none" stroke="#93c5fd" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3" opacity="1"/>
+<polyline points="788.0,112.4 1031.0,370.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<polyline points="833.4,110.0 1048.0,337.5" fill="none" stroke="#fca5a5" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3" opacity="1"/>
+<circle cx="885.1" cy="258.4" r="3.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.8" opacity="0.85"/>
+<circle cx="884.7" cy="322.9" r="3.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.8" opacity="0.85"/>
+<circle cx="902.1" cy="269.8" r="3.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.8" opacity="0.85"/>
+<circle cx="858.4" cy="265.7" r="3.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.8" opacity="0.85"/>
+<circle cx="885.7" cy="274.4" r="3.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.8" opacity="0.85"/>
+<circle cx="875.5" cy="266.7" r="3.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.8" opacity="0.85"/>
+<circle cx="852.3" cy="288.3" r="3.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.8" opacity="0.85"/>
+<circle cx="860.0" cy="265.2" r="3.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.8" opacity="0.85"/>
+<circle cx="875.9" cy="292.2" r="3.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.8" opacity="0.85"/>
+<circle cx="850.9" cy="291.1" r="3.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.8" opacity="0.85"/>
+<circle cx="874.9" cy="291.7" r="3.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.8" opacity="0.85"/>
+<circle cx="913.9" cy="252.8" r="3.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.8" opacity="0.85"/>
+<circle cx="792.4" cy="340.6" r="3.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.8" opacity="0.85"/>
+<circle cx="869.4" cy="296.1" r="3.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.8" opacity="0.85"/>
+<circle cx="881.1" cy="276.7" r="3.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.8" opacity="0.85"/>
+<circle cx="938.9" cy="317.1" r="3.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.8" opacity="0.85"/>
+<circle cx="863.2" cy="221.4" r="3.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.8" opacity="0.85"/>
+<circle cx="894.3" cy="263.2" r="3.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.8" opacity="0.85"/>
+<circle cx="859.1" cy="333.3" r="3.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.8" opacity="0.85"/>
+<circle cx="879.7" cy="280.0" r="3.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.8" opacity="0.85"/>
+<circle cx="837.4" cy="304.1" r="3.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.8" opacity="0.85"/>
+<circle cx="872.5" cy="312.0" r="3.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.8" opacity="0.85"/>
+<circle cx="871.7" cy="280.4" r="3.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.8" opacity="0.85"/>
+<circle cx="875.7" cy="298.7" r="3.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.8" opacity="0.85"/>
+<circle cx="892.7" cy="256.3" r="3.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.8" opacity="0.85"/>
+<circle cx="971.1" cy="221.5" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="0.8" opacity="0.85"/>
+<circle cx="983.5" cy="211.9" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="0.8" opacity="0.85"/>
+<circle cx="988.0" cy="229.2" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="0.8" opacity="0.85"/>
+<circle cx="989.1" cy="197.3" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="0.8" opacity="0.85"/>
+<circle cx="923.5" cy="206.2" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="0.8" opacity="0.85"/>
+<circle cx="963.0" cy="188.4" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="0.8" opacity="0.85"/>
+<circle cx="931.5" cy="230.3" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="0.8" opacity="0.85"/>
+<circle cx="967.4" cy="210.8" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="0.8" opacity="0.85"/>
+<circle cx="968.5" cy="173.6" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="0.8" opacity="0.85"/>
+<circle cx="911.3" cy="189.0" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="0.8" opacity="0.85"/>
+<circle cx="998.5" cy="205.7" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="0.8" opacity="0.85"/>
+<circle cx="936.7" cy="173.8" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="0.8" opacity="0.85"/>
+<circle cx="969.0" cy="169.5" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="0.8" opacity="0.85"/>
+<circle cx="950.9" cy="241.6" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="0.8" opacity="0.85"/>
+<circle cx="958.0" cy="210.2" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="0.8" opacity="0.85"/>
+<circle cx="984.9" cy="190.8" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="0.8" opacity="0.85"/>
+<circle cx="911.9" cy="232.9" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="0.8" opacity="0.85"/>
+<circle cx="988.1" cy="176.0" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="0.8" opacity="0.85"/>
+<circle cx="941.9" cy="196.7" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="0.8" opacity="0.85"/>
+<circle cx="974.8" cy="182.5" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="0.8" opacity="0.85"/>
+<circle cx="987.9" cy="188.9" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="0.8" opacity="0.85"/>
+<circle cx="958.5" cy="204.5" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="0.8" opacity="0.85"/>
+<circle cx="993.4" cy="264.9" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="0.8" opacity="0.85"/>
+<circle cx="957.1" cy="195.7" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="0.8" opacity="0.85"/>
+<circle cx="918.1" cy="186.6" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="0.8" opacity="0.85"/>
+<line x1="798.0" y1="416.0" x2="820.0" y2="416.0" stroke="#2563eb" stroke-width="2.5"/>
+<text x="826.0" y="420.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#1f2937" text-anchor="start" font-weight="normal">类 0</text>
+<line x1="798.0" y1="433.0" x2="820.0" y2="433.0" stroke="#dc2626" stroke-width="2.5"/>
+<text x="826.0" y="437.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#1f2937" text-anchor="start" font-weight="normal">类 1</text>
+<line x1="798.0" y1="450.0" x2="820.0" y2="450.0" stroke="#1f2937" stroke-width="2.5"/>
+<text x="826.0" y="454.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#1f2937" text-anchor="start" font-weight="normal">p = 0.5（决策边界）</text>
+<line x1="798.0" y1="467.0" x2="820.0" y2="467.0" stroke="#9ca3af" stroke-width="2.5" stroke-dasharray="4 3"/>
+<text x="826.0" y="471.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#1f2937" text-anchor="start" font-weight="normal">p = 0.1 / 0.9</text>
+<text x="788.0" y="510.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="start" font-weight="normal">w = (2.00, 1.88)，b = -7.32，训练准确率 100%</text>
+<text x="388.0" y="360.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="start" font-weight="bold">交叉熵：真实是 1 时，预测的 p 越小罚得越重</text>
+<line x1="438.0" y1="540.0" x2="698.0" y2="540.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="432.0" y="544.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">0</text>
+<line x1="438.0" y1="476.2" x2="698.0" y2="476.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="432.0" y="480.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">2</text>
+<line x1="438.0" y1="412.3" x2="698.0" y2="412.3" stroke="#e5e7eb" stroke-width="1"/>
+<text x="432.0" y="416.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">4</text>
+<line x1="461.6" y1="390.0" x2="461.6" y2="540.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="461.6" y="555.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">0.1</text>
+<line x1="566.7" y1="390.0" x2="566.7" y2="540.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="566.7" y="555.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">0.5</text>
+<line x1="698.0" y1="390.0" x2="698.0" y2="540.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="698.0" y="555.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">1</text>
+<line x1="438.0" y1="540.0" x2="698.0" y2="540.0" stroke="#1f2937" stroke-width="1.3"/>
+<line x1="438.0" y1="390.0" x2="438.0" y2="540.0" stroke="#1f2937" stroke-width="1.3"/>
+<text x="568.0" y="572.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">预测 p（真实 y = 1）</text>
+<text transform="translate(398.0,465.0) rotate(-90)" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle">−log p</text>
+<polyline points="438.0,393.0 440.6,415.1 443.3,428.1 445.9,437.3 448.5,444.4 451.1,450.2 453.8,455.1 456.4,459.4 459.0,463.2 461.6,466.5 464.3,469.6 466.9,472.3 469.5,474.9 472.1,477.3 474.8,479.5 477.4,481.5 480.0,483.4 482.6,485.3 485.3,487.0 487.9,488.6 490.5,490.2 493.2,491.7 495.8,493.1 498.4,494.5 501.0,495.8 503.7,497.0 506.3,498.2 508.9,499.4 511.5,500.5 514.2,501.6 516.8,502.6 519.4,503.6 522.0,504.6 524.7,505.6 527.3,506.5 529.9,507.4 532.5,508.3 535.2,509.1 537.8,509.9 540.4,510.8 543.1,511.5 545.7,512.3 548.3,513.1 550.9,513.8 553.6,514.5 556.2,515.2 558.8,515.9 561.4,516.6 564.1,517.2 566.7,517.9 569.3,518.5 571.9,519.1 574.6,519.7 577.2,520.3 579.8,520.9 582.4,521.5 585.1,522.1 587.7,522.6 590.3,523.2 592.9,523.7 595.6,524.2 598.2,524.7 600.8,525.3 603.5,525.8 606.1,526.3 608.7,526.7 611.3,527.2 614.0,527.7 616.6,528.2 619.2,528.6 621.8,529.1 624.5,529.5 627.1,530.0 629.7,530.4 632.3,530.8 635.0,531.2 637.6,531.7 640.2,532.1 642.8,532.5 645.5,532.9 648.1,533.3 650.7,533.7 653.4,534.1 656.0,534.4 658.6,534.8 661.2,535.2 663.9,535.6 666.5,535.9 669.1,536.3 671.7,536.6 674.4,537.0 677.0,537.3 679.6,537.7 682.2,538.0 684.9,538.4 687.5,538.7 690.1,539.0 692.7,539.4 695.4,539.7 698.0,540.0" fill="none" stroke="#dc2626" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<circle cx="671.7" cy="536.6" r="4" fill="#dc2626" stroke="none" stroke-width="1.4"/>
+<rect x="675.7" y="520.6" width="89.2" height="16.0" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="679.7" y="532.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#dc2626" text-anchor="start" font-weight="normal">p = 0.9：0.11</text>
+<circle cx="566.7" cy="517.9" r="4" fill="#dc2626" stroke="none" stroke-width="1.4"/>
+<rect x="570.7" y="501.9" width="89.2" height="16.0" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="574.7" y="513.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#dc2626" text-anchor="start" font-weight="normal">p = 0.5：0.69</text>
+<circle cx="461.6" cy="466.5" r="4" fill="#dc2626" stroke="none" stroke-width="1.4"/>
+<rect x="465.6" y="450.5" width="89.2" height="16.0" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="469.6" y="462.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#dc2626" text-anchor="start" font-weight="normal">p = 0.1：2.30</text>
+</svg>

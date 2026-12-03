@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="720" viewBox="0 0 1120 720">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">动态规划 Dynamic Programming</text>
+<text x="16.0" y="710.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">背包例子是编的 3 件物品；斐波那契调用次数是本脚本实际计数。</text>
+<text x="16.0" y="54.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="bold">把大问题拆成会重复出现的小问题，每个小问题只算一次，记在表里</text>
+<text x="16.0" y="79.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#2563eb" text-anchor="start" font-weight="bold">核心思想</text>
+<rect x="16.0" y="85.0" width="350.0" height="68.4" rx="7" fill="#e0ecff" stroke="#2563eb" stroke-width="1" opacity="1"/>
+<text x="27.0" y="102.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">两个条件：最优子结构（大问题的最优解由小问题的最优</text>
+<text x="27.0" y="120.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">解拼成）+ 重叠子问题（同一个小问题被反复用到）。关</text>
+<text x="27.0" y="138.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">键是定义&quot;状态&quot;和写出&quot;转移方程&quot;。</text>
+<text x="16.0" y="176.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="start" font-weight="bold">步骤</text>
+<circle cx="26.0" cy="193.4" r="9" fill="#2563eb" stroke="none" stroke-width="1.4"/>
+<text x="26.0" y="197.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">1</text>
+<text x="42.0" y="197.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">定义状态：dp[i][c] = 只用前 i 件物品、容量 c 时</text>
+<text x="42.0" y="215.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">的最大价值</text>
+<circle cx="26.0" cy="235.4" r="9" fill="#2563eb" stroke="none" stroke-width="1.4"/>
+<text x="26.0" y="239.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">2</text>
+<text x="42.0" y="239.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">写转移：第 i 件不拿 → dp[i−1][c]；拿 →</text>
+<text x="42.0" y="257.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">dp[i−1][c−wᵢ] + vᵢ；取较大</text>
+<circle cx="26.0" cy="277.4" r="9" fill="#2563eb" stroke="none" stroke-width="1.4"/>
+<text x="26.0" y="281.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">3</text>
+<text x="42.0" y="281.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">定边界：dp[0][·] = 0</text>
+<circle cx="26.0" cy="301.4" r="9" fill="#2563eb" stroke="none" stroke-width="1.4"/>
+<text x="26.0" y="305.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">4</text>
+<text x="42.0" y="305.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">按顺序填表（i 从小到大），答案在 dp[n][C]；倒着</text>
+<text x="42.0" y="323.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">走一遍知道拿了哪些</text>
+<text x="16.0" y="351.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#6b7280" text-anchor="start" font-weight="bold">公式 / 伪代码</text>
+<rect x="16.0" y="357.4" width="350.0" height="126.5" rx="7" fill="#f3f4f6" stroke="#6b7280" stroke-width="1" opacity="1"/>
+<text x="27.0" y="374.9" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">dp[i][c] = max(dp[i-1][c],</text>
+<text x="27.0" y="393.6" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">               dp[i-1][c-w] + v)</text>
+<text x="27.0" y="412.4" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal"># 只有 c &gt;= w 时才能拿</text>
+<text x="27.0" y="431.1" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal"># 一维滚动：c 必须从大到小</text>
+<text x="27.0" y="449.9" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">for c in range(C, w-1, -1):</text>
+<text x="27.0" y="468.6" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">    dp[c] = max(dp[c], dp[c-w] + v)</text>
+<text x="16.0" y="506.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#16a34a" text-anchor="start" font-weight="bold">复杂度</text>
+<rect x="16.0" y="512.9" width="350.0" height="50.2" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1" opacity="1"/>
+<text x="27.0" y="530.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">0/1 背包 O(n·C) 时间，O(C) 空间（滚动数组）。斐</text>
+<text x="27.0" y="548.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">波那契：暴力 O(2ⁿ) → 记忆化 O(n)。</text>
+<text x="16.0" y="586.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#dc2626" text-anchor="start" font-weight="bold">易错点</text>
+<rect x="16.0" y="592.1" width="350.0" height="68.4" rx="7" fill="#fee2e2" stroke="#dc2626" stroke-width="1" opacity="1"/>
+<text x="27.0" y="609.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">一维滚动写背包时 c 要从大往小遍历，从小往大就变成</text>
+<text x="27.0" y="627.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">&quot;每件可以拿无数次&quot;（完全背包）。C 很大（如 10⁹）</text>
+<text x="27.0" y="645.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">时表填不下，这是&quot;伪多项式&quot;。</text>
+<line x1="370.0" y1="66.0" x2="370.0" y2="690.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="388.0" y="78.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="start" font-weight="bold">0/1 背包：容量 5，物品（重量, 价值）= (1, 6)、(2, 10)、(3, 12)</text>
+<text x="613.0" y="112.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">c = 0</text>
+<text x="683.0" y="112.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">c = 1</text>
+<text x="753.0" y="112.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">c = 2</text>
+<text x="823.0" y="112.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">c = 3</text>
+<text x="893.0" y="112.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">c = 4</text>
+<text x="963.0" y="112.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">c = 5</text>
+<text x="568.0" y="145.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="end" font-weight="normal">不拿任何物品</text>
+<rect x="580.0" y="122.0" width="66.0" height="36.0" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2" opacity="1"/>
+<text x="613.0" y="144.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">0</text>
+<rect x="650.0" y="122.0" width="66.0" height="36.0" rx="4" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.2" opacity="0.75"/>
+<text x="683.0" y="144.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">0</text>
+<rect x="720.0" y="122.0" width="66.0" height="36.0" rx="4" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.2" opacity="0.75"/>
+<text x="753.0" y="144.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">0</text>
+<rect x="790.0" y="122.0" width="66.0" height="36.0" rx="4" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.2" opacity="0.75"/>
+<text x="823.0" y="144.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">0</text>
+<rect x="860.0" y="122.0" width="66.0" height="36.0" rx="4" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.2" opacity="0.75"/>
+<text x="893.0" y="144.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">0</text>
+<rect x="930.0" y="122.0" width="66.0" height="36.0" rx="4" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.2" opacity="0.75"/>
+<text x="963.0" y="144.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">0</text>
+<text x="568.0" y="185.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="end" font-weight="normal">前 1 件（+ w=1, v=6）</text>
+<rect x="580.0" y="162.0" width="66.0" height="36.0" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2" opacity="1"/>
+<text x="613.0" y="184.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">0</text>
+<rect x="650.0" y="162.0" width="66.0" height="36.0" rx="4" fill="#e0ecff" stroke="#2563eb" stroke-width="1.2" opacity="0.75"/>
+<text x="683.0" y="184.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">6</text>
+<rect x="720.0" y="162.0" width="66.0" height="36.0" rx="4" fill="#e0ecff" stroke="#2563eb" stroke-width="1.2" opacity="0.75"/>
+<text x="753.0" y="184.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">6</text>
+<rect x="790.0" y="162.0" width="66.0" height="36.0" rx="4" fill="#e0ecff" stroke="#2563eb" stroke-width="1.2" opacity="0.75"/>
+<text x="823.0" y="184.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">6</text>
+<rect x="860.0" y="162.0" width="66.0" height="36.0" rx="4" fill="#e0ecff" stroke="#2563eb" stroke-width="1.2" opacity="0.75"/>
+<text x="893.0" y="184.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">6</text>
+<rect x="930.0" y="162.0" width="66.0" height="36.0" rx="4" fill="#e0ecff" stroke="#2563eb" stroke-width="1.2" opacity="0.75"/>
+<text x="963.0" y="184.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">6</text>
+<text x="568.0" y="225.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="end" font-weight="normal">前 2 件（+ w=2, v=10）</text>
+<rect x="580.0" y="202.0" width="66.0" height="36.0" rx="4" fill="#e0ecff" stroke="#2563eb" stroke-width="1.2" opacity="0.75"/>
+<text x="613.0" y="224.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">0</text>
+<rect x="650.0" y="202.0" width="66.0" height="36.0" rx="4" fill="#e0ecff" stroke="#2563eb" stroke-width="1.2" opacity="0.75"/>
+<text x="683.0" y="224.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">6</text>
+<rect x="720.0" y="202.0" width="66.0" height="36.0" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2" opacity="1"/>
+<text x="753.0" y="224.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">10</text>
+<rect x="790.0" y="202.0" width="66.0" height="36.0" rx="4" fill="#e0ecff" stroke="#2563eb" stroke-width="1.2" opacity="0.75"/>
+<text x="823.0" y="224.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">16</text>
+<rect x="860.0" y="202.0" width="66.0" height="36.0" rx="4" fill="#e0ecff" stroke="#2563eb" stroke-width="1.2" opacity="0.75"/>
+<text x="893.0" y="224.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">16</text>
+<rect x="930.0" y="202.0" width="66.0" height="36.0" rx="4" fill="#e0ecff" stroke="#2563eb" stroke-width="1.2" opacity="0.75"/>
+<text x="963.0" y="224.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">16</text>
+<text x="568.0" y="265.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="end" font-weight="normal">前 3 件（+ w=3, v=12）</text>
+<rect x="580.0" y="242.0" width="66.0" height="36.0" rx="4" fill="#e0ecff" stroke="#2563eb" stroke-width="1.2" opacity="0.75"/>
+<text x="613.0" y="264.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">0</text>
+<rect x="650.0" y="242.0" width="66.0" height="36.0" rx="4" fill="#e0ecff" stroke="#2563eb" stroke-width="1.2" opacity="0.75"/>
+<text x="683.0" y="264.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">6</text>
+<rect x="720.0" y="242.0" width="66.0" height="36.0" rx="4" fill="#e0ecff" stroke="#2563eb" stroke-width="1.2" opacity="0.75"/>
+<text x="753.0" y="264.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">10</text>
+<rect x="790.0" y="242.0" width="66.0" height="36.0" rx="4" fill="#e0ecff" stroke="#2563eb" stroke-width="1.2" opacity="0.75"/>
+<text x="823.0" y="264.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">16</text>
+<rect x="860.0" y="242.0" width="66.0" height="36.0" rx="4" fill="#e0ecff" stroke="#2563eb" stroke-width="1.2" opacity="0.75"/>
+<text x="893.0" y="264.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">18</text>
+<rect x="930.0" y="242.0" width="66.0" height="36.0" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2" opacity="1"/>
+<text x="963.0" y="264.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">22</text>
+<line x1="955.0" y1="236.0" x2="955.0" y2="246.0" stroke="#6b7280" stroke-width="1.4"/>
+<polygon points="955.0,246.0 950.8,238.1 959.2,238.1" fill="#6b7280" stroke="#6b7280" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="753.0" y1="238.0" x2="941.0" y2="250.0" stroke="#dc2626" stroke-width="1.6"/>
+<polygon points="941.0,250.0 932.8,253.7 933.3,245.3" fill="#dc2626" stroke="#dc2626" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="578.0" y="298.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#dc2626" text-anchor="start" font-weight="normal">dp[3][5] = max(不拿 dp[2][5] = 16，拿 dp[2][2] + 12 = 22) = 22</text>
+<text x="578.0" y="320.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">倒着找：拿了第 2, 3 件，重量 2 + 3 = 5，价值 10 + 12 = 22（橙色是回溯路径）</text>
+<text x="388.0" y="358.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="start" font-weight="bold">为什么要记表：算 fib(20)</text>
+<text x="498.0" y="394.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="end" font-weight="normal">暴力递归</text>
+<rect x="508.0" y="378.0" width="456.0" height="24.0" rx="4" fill="#dc2626" stroke="none" stroke-width="1.4" opacity="0.8"/>
+<text x="972.0" y="395.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#dc2626" text-anchor="start" font-weight="bold">21,891 次调用</text>
+<text x="498.0" y="434.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="end" font-weight="normal">记忆化 / 填表</text>
+<rect x="508.0" y="418.0" width="4.0" height="24.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.8"/>
+<text x="520.0" y="435.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#16a34a" text-anchor="start" font-weight="bold">21 次调用</text>
+<text x="388.0" y="470.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#6b7280" text-anchor="start" font-weight="normal">fib(18) 被算了 2 次，fib(10) 被算了 89 次……把算过的结果存起来，每个只算一次。</text>
+<text x="388.0" y="498.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="start" font-weight="bold">常见的 DP 状态</text>
+<text x="398.0" y="522.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">· 背包：dp[i][c]（前 i 件、容量 c）</text>
+<text x="398.0" y="543.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">· 最长公共子序列：dp[i][j]（a 的前 i 个、b 的前 j 个）</text>
+<text x="398.0" y="564.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">· 编辑距离：dp[i][j]（插入 / 删除 / 替换三选一 + 1）</text>
+<text x="398.0" y="585.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">· 最短路 Bellman-Ford、Viterbi 解码、RL 的价值迭代（第 25 张）</text>
+</svg>

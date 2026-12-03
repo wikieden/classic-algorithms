@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="720" viewBox="0 0 1120 720">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">批归一化 BatchNorm</text>
+<text x="16.0" y="710.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">例子是编的 4 个样本 × 3 个特征（ε = 1e−5，γ = 1，β = 0，按有偏方差，和 PyTorch 训练时一致）。</text>
+<text x="16.0" y="54.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="bold">每一层的每个特征，在一个 batch 内减均值、除标准差，再用可学的 γ、β 缩放平移</text>
+<text x="16.0" y="79.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#2563eb" text-anchor="start" font-weight="bold">核心思想</text>
+<rect x="16.0" y="85.0" width="350.0" height="104.6" rx="7" fill="#e0ecff" stroke="#2563eb" stroke-width="1" opacity="1"/>
+<text x="27.0" y="102.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">训练时每层输入的分布随前面参数变化而漂移，数值尺度</text>
+<text x="27.0" y="120.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">也可能差几个数量级。BN（Batch Normalization：批</text>
+<text x="27.0" y="138.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">/ 归一化）把每个特征拉回均值 0、方差 1，再交给 γ、</text>
+<text x="27.0" y="156.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">β 决定最合适的尺度。效果：可以用更大的学习率、对初</text>
+<text x="27.0" y="175.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">始化不敏感、有轻微正则作用。</text>
+<text x="16.0" y="212.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="start" font-weight="bold">步骤</text>
+<circle cx="26.0" cy="229.6" r="9" fill="#2563eb" stroke="none" stroke-width="1.4"/>
+<text x="26.0" y="233.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">1</text>
+<text x="42.0" y="233.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">对一个 batch，按特征（列）算均值 μ 和方差 σ²</text>
+<circle cx="26.0" cy="253.6" r="9" fill="#2563eb" stroke="none" stroke-width="1.4"/>
+<text x="26.0" y="257.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">2</text>
+<text x="42.0" y="257.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">归一化：x̂ = (x − μ) / √(σ² + ε)</text>
+<circle cx="26.0" cy="277.6" r="9" fill="#2563eb" stroke="none" stroke-width="1.4"/>
+<text x="26.0" y="281.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">3</text>
+<text x="42.0" y="281.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">缩放平移：y = γ·x̂ + β（γ、β 是可学参数）</text>
+<circle cx="26.0" cy="301.6" r="9" fill="#2563eb" stroke="none" stroke-width="1.4"/>
+<text x="26.0" y="305.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">4</text>
+<text x="42.0" y="305.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">训练时顺便更新滑动平均的 μ、σ²；推理时用它们，不</text>
+<text x="42.0" y="323.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">看 batch</text>
+<text x="16.0" y="351.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#6b7280" text-anchor="start" font-weight="bold">公式 / 伪代码</text>
+<rect x="16.0" y="357.6" width="350.0" height="107.8" rx="7" fill="#f3f4f6" stroke="#6b7280" stroke-width="1" opacity="1"/>
+<text x="27.0" y="375.1" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">μ_B = (1/m) Σᵢ xᵢ</text>
+<text x="27.0" y="393.9" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">σ²_B = (1/m) Σᵢ (xᵢ − μ_B)²</text>
+<text x="27.0" y="412.6" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">x̂ᵢ = (xᵢ − μ_B) / √(σ²_B + ε)</text>
+<text x="27.0" y="431.4" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">yᵢ = γ x̂ᵢ + β</text>
+<text x="27.0" y="450.1" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">running_μ ← 0.9·running_μ + 0.1·μ_B</text>
+<text x="16.0" y="488.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#16a34a" text-anchor="start" font-weight="bold">复杂度</text>
+<rect x="16.0" y="494.4" width="350.0" height="50.2" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1" opacity="1"/>
+<text x="27.0" y="511.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">每层多 O(N·C) 计算，参数只有 2C 个（γ、β）。推理</text>
+<text x="27.0" y="530.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">时可以把它合并进前一层卷积的权重，零开销。</text>
+<text x="16.0" y="567.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#dc2626" text-anchor="start" font-weight="bold">易错点</text>
+<rect x="16.0" y="573.6" width="350.0" height="104.6" rx="7" fill="#fee2e2" stroke="#dc2626" stroke-width="1" opacity="1"/>
+<text x="27.0" y="591.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">忘了 model.eval()：推理时还在用当前 batch 的统</text>
+<text x="27.0" y="609.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">计量，batch 小时结果乱跳。batch 很小（&lt; 8）时</text>
+<text x="27.0" y="627.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">BN 不稳，改用 GroupNorm / LayerNorm。</text>
+<text x="27.0" y="645.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">Transformer 用 LayerNorm（按每个样本自己的所有</text>
+<text x="27.0" y="663.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">特征归一化）。</text>
+<line x1="370.0" y1="66.0" x2="370.0" y2="690.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="388.0" y="78.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="start" font-weight="bold">4 个样本 × 3 个特征：按列（同一特征、跨样本）归一化</text>
+<text x="458.0" y="114.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="start" font-weight="bold">输入 X</text>
+<rect x="458.0" y="140.0" width="62.0" height="30.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.15"/>
+<text x="489.0" y="160.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">2</text>
+<rect x="522.0" y="140.0" width="62.0" height="30.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.27"/>
+<text x="553.0" y="160.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">10</text>
+<rect x="586.0" y="140.0" width="62.0" height="30.0" rx="3" fill="#dc2626" stroke="none" stroke-width="1.4" opacity="0.135"/>
+<text x="617.0" y="160.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">-1</text>
+<rect x="458.0" y="172.0" width="62.0" height="30.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.18"/>
+<text x="489.0" y="192.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">4</text>
+<rect x="522.0" y="172.0" width="62.0" height="30.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.5700000000000001"/>
+<text x="553.0" y="192.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">30</text>
+<rect x="586.0" y="172.0" width="62.0" height="30.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.12"/>
+<text x="617.0" y="192.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">0</text>
+<rect x="458.0" y="204.0" width="62.0" height="30.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.21"/>
+<text x="489.0" y="224.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">6</text>
+<rect x="522.0" y="204.0" width="62.0" height="30.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.42"/>
+<text x="553.0" y="224.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">20</text>
+<rect x="586.0" y="204.0" width="62.0" height="30.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.135"/>
+<text x="617.0" y="224.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">1</text>
+<rect x="458.0" y="236.0" width="62.0" height="30.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.24"/>
+<text x="489.0" y="256.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">8</text>
+<rect x="522.0" y="236.0" width="62.0" height="30.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.72"/>
+<text x="553.0" y="256.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">40</text>
+<rect x="586.0" y="236.0" width="62.0" height="30.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.15"/>
+<text x="617.0" y="256.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">2</text>
+<text x="452.0" y="160.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="end" font-weight="normal">样本 1</text>
+<text x="452.0" y="192.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="end" font-weight="normal">样本 2</text>
+<text x="452.0" y="224.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="end" font-weight="normal">样本 3</text>
+<text x="452.0" y="256.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="end" font-weight="normal">样本 4</text>
+<text x="490.0" y="134.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">特征 1</text>
+<text x="554.0" y="134.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">特征 2</text>
+<text x="618.0" y="134.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">特征 3</text>
+<text x="489.0" y="286.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#ea580c" text-anchor="middle" font-weight="normal">μ = 5</text>
+<text x="489.0" y="302.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#ea580c" text-anchor="middle" font-weight="normal">σ = 2.24</text>
+<text x="553.0" y="286.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#ea580c" text-anchor="middle" font-weight="normal">μ = 25</text>
+<text x="553.0" y="302.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#ea580c" text-anchor="middle" font-weight="normal">σ = 11.18</text>
+<text x="617.0" y="286.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#ea580c" text-anchor="middle" font-weight="normal">μ = 0.5</text>
+<text x="617.0" y="302.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#ea580c" text-anchor="middle" font-weight="normal">σ = 1.12</text>
+<line x1="678.0" y1="200.0" x2="738.0" y2="200.0" stroke="#6b7280" stroke-width="1.6"/>
+<polygon points="738.0,200.0 730.1,204.2 730.1,195.8" fill="#6b7280" stroke="#6b7280" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="675.8" y="183.5" width="64.4" height="16.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="708.0" y="195.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">减 μ 除 σ</text>
+<text x="768.0" y="114.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="start" font-weight="bold">x̂（每列均值 0、方差 1）</text>
+<rect x="768.0" y="140.0" width="62.0" height="30.0" rx="3" fill="#dc2626" stroke="none" stroke-width="1.4" opacity="0.6566557779444399"/>
+<text x="799.0" y="160.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">-1.34</text>
+<rect x="832.0" y="140.0" width="62.0" height="30.0" rx="3" fill="#dc2626" stroke="none" stroke-width="1.4" opacity="0.6566562931336982"/>
+<text x="863.0" y="160.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">-1.34</text>
+<rect x="896.0" y="140.0" width="62.0" height="30.0" rx="3" fill="#dc2626" stroke="none" stroke-width="1.4" opacity="0.6566541679875707"/>
+<text x="927.0" y="160.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">-1.34</text>
+<rect x="768.0" y="172.0" width="62.0" height="30.0" rx="3" fill="#dc2626" stroke="none" stroke-width="1.4" opacity="0.29888525931481336"/>
+<text x="799.0" y="192.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">-0.45</text>
+<rect x="832.0" y="172.0" width="62.0" height="30.0" rx="3" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.2988854310445661"/>
+<text x="863.0" y="192.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">0.45</text>
+<rect x="896.0" y="172.0" width="62.0" height="30.0" rx="3" fill="#dc2626" stroke="none" stroke-width="1.4" opacity="0.29888472266252364"/>
+<text x="927.0" y="192.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">-0.45</text>
+<rect x="768.0" y="204.0" width="62.0" height="30.0" rx="3" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.29888525931481336"/>
+<text x="799.0" y="224.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">0.45</text>
+<rect x="832.0" y="204.0" width="62.0" height="30.0" rx="3" fill="#dc2626" stroke="none" stroke-width="1.4" opacity="0.2988854310445661"/>
+<text x="863.0" y="224.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">-0.45</text>
+<rect x="896.0" y="204.0" width="62.0" height="30.0" rx="3" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.29888472266252364"/>
+<text x="927.0" y="224.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">0.45</text>
+<rect x="768.0" y="236.0" width="62.0" height="30.0" rx="3" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.6566557779444399"/>
+<text x="799.0" y="256.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">1.34</text>
+<rect x="832.0" y="236.0" width="62.0" height="30.0" rx="3" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.6566562931336982"/>
+<text x="863.0" y="256.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">1.34</text>
+<rect x="896.0" y="236.0" width="62.0" height="30.0" rx="3" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.6566541679875707"/>
+<text x="927.0" y="256.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">1.34</text>
+<text x="800.0" y="134.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">特征 1</text>
+<text x="864.0" y="134.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">特征 2</text>
+<text x="928.0" y="134.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">特征 3</text>
+<text x="388.0" y="340.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">特征 2 原来在 10–40，特征 3 在 −1–2，相差十几倍；归一化后三列尺度一样，后面的层不用迁就。</text>
+<text x="388.0" y="380.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="start" font-weight="bold">BatchNorm 和 LayerNorm：按哪个方向求均值</text>
+<text x="408.0" y="414.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#ea580c" text-anchor="start" font-weight="bold">BatchNorm：一列（同一特征，跨样本）</text>
+<rect x="408.0" y="428.0" width="38.0" height="26.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<rect x="448.0" y="428.0" width="38.0" height="26.0" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2" opacity="1"/>
+<rect x="488.0" y="428.0" width="38.0" height="26.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<rect x="528.0" y="428.0" width="38.0" height="26.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<rect x="568.0" y="428.0" width="38.0" height="26.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<rect x="408.0" y="456.0" width="38.0" height="26.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<rect x="448.0" y="456.0" width="38.0" height="26.0" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2" opacity="1"/>
+<rect x="488.0" y="456.0" width="38.0" height="26.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<rect x="528.0" y="456.0" width="38.0" height="26.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<rect x="568.0" y="456.0" width="38.0" height="26.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<rect x="408.0" y="484.0" width="38.0" height="26.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<rect x="448.0" y="484.0" width="38.0" height="26.0" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2" opacity="1"/>
+<rect x="488.0" y="484.0" width="38.0" height="26.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<rect x="528.0" y="484.0" width="38.0" height="26.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<rect x="568.0" y="484.0" width="38.0" height="26.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<rect x="408.0" y="512.0" width="38.0" height="26.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<rect x="448.0" y="512.0" width="38.0" height="26.0" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2" opacity="1"/>
+<rect x="488.0" y="512.0" width="38.0" height="26.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<rect x="528.0" y="512.0" width="38.0" height="26.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<rect x="568.0" y="512.0" width="38.0" height="26.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<text x="618.0" y="484.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">↓ N（样本）</text>
+<text x="748.0" y="414.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#7c3aed" text-anchor="start" font-weight="bold">LayerNorm：一行（同一样本，跨特征）</text>
+<rect x="748.0" y="428.0" width="38.0" height="26.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<rect x="788.0" y="428.0" width="38.0" height="26.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<rect x="828.0" y="428.0" width="38.0" height="26.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<rect x="868.0" y="428.0" width="38.0" height="26.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<rect x="908.0" y="428.0" width="38.0" height="26.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<rect x="748.0" y="456.0" width="38.0" height="26.0" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.2" opacity="1"/>
+<rect x="788.0" y="456.0" width="38.0" height="26.0" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.2" opacity="1"/>
+<rect x="828.0" y="456.0" width="38.0" height="26.0" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.2" opacity="1"/>
+<rect x="868.0" y="456.0" width="38.0" height="26.0" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.2" opacity="1"/>
+<rect x="908.0" y="456.0" width="38.0" height="26.0" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.2" opacity="1"/>
+<rect x="748.0" y="484.0" width="38.0" height="26.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<rect x="788.0" y="484.0" width="38.0" height="26.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<rect x="828.0" y="484.0" width="38.0" height="26.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<rect x="868.0" y="484.0" width="38.0" height="26.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<rect x="908.0" y="484.0" width="38.0" height="26.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<rect x="748.0" y="512.0" width="38.0" height="26.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<rect x="788.0" y="512.0" width="38.0" height="26.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<rect x="828.0" y="512.0" width="38.0" height="26.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<rect x="868.0" y="512.0" width="38.0" height="26.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<rect x="908.0" y="512.0" width="38.0" height="26.0" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" opacity="1"/>
+<text x="958.0" y="484.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">→ C（特征）</text>
+<text x="388.0" y="570.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal">图像里 BN 是对每个通道，在 (N, H, W) 上一起求均值；LayerNorm 在每个 token 的 C 维上求，和 batch 大小无关。</text>
+</svg>

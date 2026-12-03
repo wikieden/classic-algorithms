@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EM 与 GMM</title><link rel="stylesheet" href="anim.css">
+<style>svg text.cap{font-size:15px;font-weight:500}svg text.num{font-size:15px;font-weight:600}svg text.s{font-size:12px}</style></head>
+<body><main>
+<h1>15 · EM：先猜归属，再按猜测估参数</h1>
+<p class="sub">一图流静态图：<a href="../figures/15-em-gmm.png">15-em-gmm.png</a>（返回目录）。灰色柱子是 300 个数据的直方图，蓝、橙两条曲线是两个高斯成分，虚线是它们的和。下方每个小竖线是一个数据点，颜色是 E 步算出的“属于橙色那团的概率”。</p>
+<div class="panel"><svg id="sv" viewBox="0 0 680 360"></svg></div>
+<div class="row"><button id="play">▶ 播放</button><button id="step">→ 单步</button><button id="reset">↺ 从头开始</button></div>
+<div class="row"><label for="st">第几轮</label><input type="range" id="st" min="0" max="30" step="1" value="0"><span id="stv">0</span></div>
+<p class="note">看点：① 一开始两团几乎重叠在中间，每个点的归属都很模糊（颜色发灰）；② 几轮之后两团分开，左边的点明显归蓝、右边归橙；③ 右上角的对数似然每轮都在增加，二十轮左右基本不动。</p>
+</main>
+<script src="anim.js"></script>
+<script>
+const sv=$('sv');
+function R(x,y,w,h,col,op){return el('rect',{x,y,width:Math.max(w,1),height:Math.max(h,1),rx:3,fill:col,opacity:op??.75},sv)}
+function T(s,x,y,a,c){return txt(s,{x,y,'text-anchor':a||'start',class:c||'m'},sv)}
+function C(x,y,r,col,op){return el('circle',{cx:x,cy:y,r,fill:col,opacity:op??.8},sv)}
+function L(x1,y1,x2,y2,col,w,dash){return el('line',{x1,y1,x2,y2,stroke:col,'stroke-width':w||1.5,'stroke-dasharray':dash||''},sv)}
+function P(pts,col,w,dash){return el('polyline',{points:pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' '),fill:'none',stroke:col,'stroke-width':w||2,'stroke-dasharray':dash||'','stroke-linejoin':'round'},sv)}
+function AR(x1,y1,x2,y2,col,w){L(x1,y1,x2,y2,col,w||1.8);const a=Math.atan2(y2-y1,x2-x1),h=7;el('polygon',{points:[[x2,y2],[x2-h*Math.cos(a-0.45),y2-h*Math.sin(a-0.45)],[x2-h*Math.cos(a+0.45),y2-h*Math.sin(a+0.45)]].map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' '),fill:col},sv)}
+function cap(s){T(s,340,24,'middle','cap')}
+function PM(x0,y0,w,h,xr,yr){return (x,y)=>[x0+(x-xr[0])/(xr[1]-xr[0])*w,y0+h-(y-yr[0])/(yr[1]-yr[0])*h]}
+function CL(m,x0,y0,w,h){return (a,b)=>{const q=m(a,b);return[Math.min(Math.max(q[0],x0),x0+w),Math.min(Math.max(q[1],y0),y0+h)]}}
+function frame(x0,y0,w,h){el('rect',{x:x0,y:y0,width:w,height:h,fill:'none',stroke:'var(--line)','stroke-width':1},sv)}
+const BETA=[],AB=[];{let a=1;for(let i=0;i<1000;i++){const b=1e-4+(0.02-1e-4)*i/999;BETA.push(b);a*=1-b;AB.push(a)}}
+const abar=t=>t<=0?1:AB[Math.min(Math.round(t),1000)-1];
+function spiral(n,s){seed(s||5);const p=[];for(let i=0;i<n;i++){const th=1.5*Math.PI*(1+2*rnd());p.push([th*Math.cos(th)/10,th*Math.sin(th)/10])}return p}
+function noise(n,s){seed(s||9);const p=[];for(let i=0;i<n;i++)p.push([gauss(),gauss()]);return p}
+const MEMO={};function memo(k,f){if(!(k in MEMO))MEMO[k]=f();return MEMO[k]}
+const GET=ids=>ids.map(i=>{const e=$(i);return e.type==='checkbox'?+e.checked:+e.value});
+function SET(ids,v){ids.forEach((i,k)=>{const e=$(i);if(e.type==='checkbox')e.checked=!!v[k];else e.value=v[k];const o=$(i+'v');if(o)o.textContent=(+v[k]).toString()})}
+const GOOD='var(--good)',BAD='var(--bad)',ACC='var(--accent)',WARM='var(--warm)',PUR='var(--purple)',TEAL='var(--teal)',MUT='var(--muted)',LINE='var(--line)',TXT='var(--text)',AMB='var(--amber)';
+function BX(x,y,w,h,s,col,op,cls){R(x,y,w,h,col,op??.35);if(s!==''&&s!=null)T(String(s),x+w/2,y+h/2+5,'middle',cls||'m')}
+function ND(x,y,s,col,op,r){r=r||16;C(x,y,r,col,op??.3);el('circle',{cx:x,cy:y,r,fill:'none',stroke:col,'stroke-width':1.6},sv);T(String(s),x,y+5,'middle','m')}
+function EDGE(x1,y1,x2,y2,col,w,r){r=r||16;const d=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/d,uy=(y2-y1)/d;L(x1+ux*r,y1+uy*r,x2-ux*r,y2-uy*r,col||LINE,w||1.5)}
+function ARE(x1,y1,x2,y2,col,w,r){r=r||16;const d=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/d,uy=(y2-y1)/d;AR(x1+ux*r,y1+uy*r,x2-ux*r,y2-uy*r,col||LINE,w)}
+function AXES(x0,y0,w,h){L(x0,y0+h,x0+w,y0+h,TXT,1);L(x0,y0,x0,y0+h,TXT,1)}
+function STEPS(n){$('st').max=n-1;return [...Array(n).keys()].map(i=>[i])}
+seed(6);const EX=[];for(let i=0;i<180;i++)EX.push(-2+.8*gauss());for(let i=0;i<120;i++)EX.push(2.5+gauss());
+const npdf=(x,m,s)=>Math.exp(-.5*((x-m)/s)**2)/(s*Math.sqrt(2*Math.PI));
+function em(n){let mu=[-.5,.5],sg=[1.5,1.5],pi=[.5,.5],ll=0,g=null;for(let it=0;it<=n;it++){const d=EX.map(x=>[pi[0]*npdf(x,mu[0],sg[0]),pi[1]*npdf(x,mu[1],sg[1])]);ll=d.reduce((a,v)=>a+Math.log(v[0]+v[1]),0);g=d.map(v=>v[1]/(v[0]+v[1]));if(it===n)break;
+ const n1=g.reduce((a,b)=>a+b),n0=300-n1;mu=[EX.reduce((a,x,i)=>a+(1-g[i])*x,0)/n0,EX.reduce((a,x,i)=>a+g[i]*x,0)/n1];sg=[Math.sqrt(EX.reduce((a,x,i)=>a+(1-g[i])*(x-mu[0])**2,0)/n0),Math.sqrt(EX.reduce((a,x,i)=>a+g[i]*(x-mu[1])**2,0)/n1)];pi=[n0/300,n1/300]}return{mu,sg,pi,ll,g}}
+const IDS=['st'],F=[[0],[1],[2],[3],[5],[8],[12],[20],[30]];const HB=(()=>{const h=Array(30).fill(0);EX.forEach(x=>{const b=Math.floor((x+5)/11*30);if(b>=0&&b<30)h[b]++});return h})();
+function render(st){st=+st;const r=em(st),m=PM(50,50,580,220,[-5,6],[0,.42]);AXES(50,50,580,220);
+ HB.forEach((c,i)=>{const a=m(-5+i*11/30,c/300/(11/30)),b=m(-5+(i+1)*11/30,0);R(a[0],a[1],b[0]-a[0]-1,b[1]-a[1],LINE,.6)});
+ const xs=[];for(let x=-5;x<=6;x+=.05)xs.push(x);P(xs.map(x=>m(x,r.pi[0]*npdf(x,r.mu[0],r.sg[0]))),ACC,2.2);P(xs.map(x=>m(x,r.pi[1]*npdf(x,r.mu[1],r.sg[1]))),WARM,2.2);P(xs.map(x=>m(x,r.pi[0]*npdf(x,r.mu[0],r.sg[0])+r.pi[1]*npdf(x,r.mu[1],r.sg[1]))),TXT,1.4,'4 3');
+ EX.forEach((x,i)=>{if(i%2)return;const q=m(x,0);const g=r.g[i];el('line',{x1:q[0],y1:290,x2:q[0],y2:306,stroke:`rgb(${Math.round(37+(234-37)*g)},${Math.round(99+(88-99)*g)},${Math.round(235+(12-235)*g)})`,'stroke-width':1.5},sv)});
+ T('每个点属于橙团的概率 γ：蓝 = 0，橙 = 1',50,325,'start','s');
+ T(`μ = (${r.mu[0].toFixed(2)}, ${r.mu[1].toFixed(2)})  σ = (${r.sg[0].toFixed(2)}, ${r.sg[1].toFixed(2)})  π = (${r.pi[0].toFixed(2)}, ${r.pi[1].toFixed(2)})`,50,348,'start','m');
+ T(`log L = ${r.ll.toFixed(1)}`,620,70,'end','num');cap(st?`EM 第 ${st} 轮之后`:'初始猜测')}
+let k=0,custom=null;
+function draw(){clear(sv);const v=custom||F[k];SET(IDS,v);render(...v)}
+function reset(){k=0;custom=null;draw()}
+function next(){if(custom!==null){custom=null;draw();return true}if(k>=F.length-1)return false;k++;draw();return true}
+IDS.forEach(i=>{const e=$(i);const f=()=>{ANIM.stop();custom=GET(IDS);draw()};e.oninput=f;e.onchange=f});
+setupPlayer({captureSeed:1,reset,next},1600);
+</script><a href="https://wikieden.github.io/ai-books/" style="position:fixed;right:12px;bottom:12px;z-index:99;padding:4px 10px;border-radius:14px;background:rgba(127,127,127,.18);color:inherit;font:13px/1.6 system-ui,sans-serif;text-decoration:none">← 全部讲义书</a>
+</body></html>

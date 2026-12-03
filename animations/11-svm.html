@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>支持向量机</title><link rel="stylesheet" href="anim.css">
+<style>svg text.cap{font-size:15px;font-weight:500}svg text.num{font-size:15px;font-weight:600}svg text.s{font-size:12px}</style></head>
+<body><main>
+<h1>11 · SVM：转动方向，找“马路”最宽的那一个</h1>
+<p class="sub">一图流静态图：<a href="../figures/11-svm.png">11-svm.png</a>（返回目录）。拖“法向量角度”：对每个方向，两类点各自往这个方向投影，中间空出来的距离就是马路宽度（黄色带）。宽度为负说明这个方向分不开。最后几帧停在最宽的方向，圈出的是支持向量。</p>
+<div class="panel"><svg id="sv" viewBox="0 0 680 360"></svg></div>
+<div class="row"><button id="play">▶ 播放</button><button id="step">→ 单步</button><button id="reset">↺ 从头开始</button></div>
+<div class="row"><label for="ang">法向量角度（度）</label><input type="range" id="ang" min="0" max="180" step="1" value="0"><span id="angv">0</span></div>
+<p class="note">看点：① 角度不对时马路是负的（两类投影重叠，标红）；② 最宽时马路两边各压着支持向量，其余点挪一挪都不影响结果；③ 下方曲线是宽度随角度的变化，只有一个峰。</p>
+</main>
+<script src="anim.js"></script>
+<script>
+const sv=$('sv');
+function R(x,y,w,h,col,op){return el('rect',{x,y,width:Math.max(w,1),height:Math.max(h,1),rx:3,fill:col,opacity:op??.75},sv)}
+function T(s,x,y,a,c){return txt(s,{x,y,'text-anchor':a||'start',class:c||'m'},sv)}
+function C(x,y,r,col,op){return el('circle',{cx:x,cy:y,r,fill:col,opacity:op??.8},sv)}
+function L(x1,y1,x2,y2,col,w,dash){return el('line',{x1,y1,x2,y2,stroke:col,'stroke-width':w||1.5,'stroke-dasharray':dash||''},sv)}
+function P(pts,col,w,dash){return el('polyline',{points:pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' '),fill:'none',stroke:col,'stroke-width':w||2,'stroke-dasharray':dash||'','stroke-linejoin':'round'},sv)}
+function AR(x1,y1,x2,y2,col,w){L(x1,y1,x2,y2,col,w||1.8);const a=Math.atan2(y2-y1,x2-x1),h=7;el('polygon',{points:[[x2,y2],[x2-h*Math.cos(a-0.45),y2-h*Math.sin(a-0.45)],[x2-h*Math.cos(a+0.45),y2-h*Math.sin(a+0.45)]].map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' '),fill:col},sv)}
+function cap(s){T(s,340,24,'middle','cap')}
+function PM(x0,y0,w,h,xr,yr){return (x,y)=>[x0+(x-xr[0])/(xr[1]-xr[0])*w,y0+h-(y-yr[0])/(yr[1]-yr[0])*h]}
+function CL(m,x0,y0,w,h){return (a,b)=>{const q=m(a,b);return[Math.min(Math.max(q[0],x0),x0+w),Math.min(Math.max(q[1],y0),y0+h)]}}
+function frame(x0,y0,w,h){el('rect',{x:x0,y:y0,width:w,height:h,fill:'none',stroke:'var(--line)','stroke-width':1},sv)}
+const BETA=[],AB=[];{let a=1;for(let i=0;i<1000;i++){const b=1e-4+(0.02-1e-4)*i/999;BETA.push(b);a*=1-b;AB.push(a)}}
+const abar=t=>t<=0?1:AB[Math.min(Math.round(t),1000)-1];
+function spiral(n,s){seed(s||5);const p=[];for(let i=0;i<n;i++){const th=1.5*Math.PI*(1+2*rnd());p.push([th*Math.cos(th)/10,th*Math.sin(th)/10])}return p}
+function noise(n,s){seed(s||9);const p=[];for(let i=0;i<n;i++)p.push([gauss(),gauss()]);return p}
+const MEMO={};function memo(k,f){if(!(k in MEMO))MEMO[k]=f();return MEMO[k]}
+const GET=ids=>ids.map(i=>{const e=$(i);return e.type==='checkbox'?+e.checked:+e.value});
+function SET(ids,v){ids.forEach((i,k)=>{const e=$(i);if(e.type==='checkbox')e.checked=!!v[k];else e.value=v[k];const o=$(i+'v');if(o)o.textContent=(+v[k]).toString()})}
+const GOOD='var(--good)',BAD='var(--bad)',ACC='var(--accent)',WARM='var(--warm)',PUR='var(--purple)',TEAL='var(--teal)',MUT='var(--muted)',LINE='var(--line)',TXT='var(--text)',AMB='var(--amber)';
+function BX(x,y,w,h,s,col,op,cls){R(x,y,w,h,col,op??.35);if(s!==''&&s!=null)T(String(s),x+w/2,y+h/2+5,'middle',cls||'m')}
+function ND(x,y,s,col,op,r){r=r||16;C(x,y,r,col,op??.3);el('circle',{cx:x,cy:y,r,fill:'none',stroke:col,'stroke-width':1.6},sv);T(String(s),x,y+5,'middle','m')}
+function EDGE(x1,y1,x2,y2,col,w,r){r=r||16;const d=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/d,uy=(y2-y1)/d;L(x1+ux*r,y1+uy*r,x2-ux*r,y2-uy*r,col||LINE,w||1.5)}
+function ARE(x1,y1,x2,y2,col,w,r){r=r||16;const d=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/d,uy=(y2-y1)/d;AR(x1+ux*r,y1+uy*r,x2-ux*r,y2-uy*r,col||LINE,w)}
+function AXES(x0,y0,w,h){L(x0,y0+h,x0+w,y0+h,TXT,1);L(x0,y0,x0,y0+h,TXT,1)}
+function STEPS(n){$('st').max=n-1;return [...Array(n).keys()].map(i=>[i])}
+const SP=[[3,3],[4,2.5],[3.5,4],[2.5,4.5],[4.5,4],[4,1.5]],SN=[[1,1],[0.5,2],[1.5,0.2],[0,0.5],[1.8,1.8],[0.8,3]];
+function marg(deg){const a=deg*Math.PI/180,u=[Math.cos(a),Math.sin(a)];const pp=SP.map(p=>p[0]*u[0]+p[1]*u[1]),nn=SN.map(p=>p[0]*u[0]+p[1]*u[1]);const mn=Math.min(...pp),mx=Math.max(...nn);return{u,mn,mx,w:(mn-mx)/2,mid:(mn+mx)/2}}
+let BEST=0;for(let d=0;d<=180;d+=0.5)if(marg(d).w>marg(BEST).w)BEST=d;BEST=Math.round(BEST);
+const IDS=['ang'],F=[[0],[15],[30],[45],[60],[75],[90],[105],[120],[150],[180],[BEST],[BEST]];
+function render(ang){ang=+ang;const g=marg(ang),m=PM(40,50,280,280,[-0.5,5],[-0.5,5]);frame(40,50,280,280);
+ const line=(c,col,w,dash)=>{const u=g.u;let pts=[];for(let t=-8;t<=8;t+=16){const x=c*u[0]-t*u[1],y=c*u[1]+t*u[0];pts.push(m(x,y))}const cl=(p)=>p;L(...pts[0],...pts[1],col,w,dash)};
+ el('clipPath',{id:'cpv'},sv).appendChild(el('rect',{x:40,y:50,width:280,height:280}));const gg=el('g',{'clip-path':'url(#cpv)'},sv);
+ if(g.w>0){const u=g.u,c0=g.mx,c1=g.mn,q=[[c0,-8],[c0,8],[c1,8],[c1,-8]].map(([c,t])=>m(c*u[0]-t*u[1],c*u[1]+t*u[0]));el('polygon',{points:q.map(p=>p.join(',')).join(' '),fill:'var(--amber)',opacity:.25},gg)}
+ const ln=(c,col,w,dash)=>{const u=g.u,a=m(c*u[0]+8*u[1],c*u[1]-8*u[0]),b=m(c*u[0]-8*u[1],c*u[1]+8*u[0]);el('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:col,'stroke-width':w,'stroke-dasharray':dash||''},gg)};
+ ln(g.mid,g.w>0?TXT:BAD,2.2);ln(g.mx,MUT,1.2,'5 4');ln(g.mn,MUT,1.2,'5 4');
+ const sv_=(p,s)=>Math.abs(p[0]*g.u[0]+p[1]*g.u[1]-s)<0.02;SP.forEach(p=>{const q=m(...p);C(q[0],q[1],6,BAD,.85);if(g.w>0&&sv_(p,g.mn))el('circle',{cx:q[0],cy:q[1],r:11,fill:'none',stroke:TXT,'stroke-width':1.5},sv)});
+ SN.forEach(p=>{const q=m(...p);C(q[0],q[1],6,ACC,.85);if(g.w>0&&sv_(p,g.mx))el('circle',{cx:q[0],cy:q[1],r:11,fill:'none',stroke:TXT,'stroke-width':1.5},sv)});
+ const m2=PM(370,170,280,140,[0,180],[-1.2,1]);AXES(370,170,280,140);const cs=[];for(let d=0;d<=180;d+=2)cs.push(m2(d,Math.max(-1.2,marg(d).w)));P(cs,ACC,2);L(...m2(0,0),...m2(180,0),LINE,1,'3 3');const q=m2(ang,Math.max(-1.2,g.w));C(q[0],q[1],5,g.w>0?GOOD:BAD,1);
+ T('马路半宽随角度变化',370,160,'start','s');T(`角度 ${ang}°：半宽 ${g.w.toFixed(3)}`,370,80,'start','m');T(g.w>0?(ang===BEST?'最宽的方向：这就是 SVM 的解':'能分开，但还不是最宽'):'分不开：两类投影重叠',370,108,'start','m');
+ cap(`SVM：法向量角度 ${ang}°`)}
+let k=0,custom=null;
+function draw(){clear(sv);const v=custom||F[k];SET(IDS,v);render(...v)}
+function reset(){k=0;custom=null;draw()}
+function next(){if(custom!==null){custom=null;draw();return true}if(k>=F.length-1)return false;k++;draw();return true}
+IDS.forEach(i=>{const e=$(i);const f=()=>{ANIM.stop();custom=GET(IDS);draw()};e.oninput=f;e.onchange=f});
+setupPlayer({captureSeed:1,reset,next},1600);
+</script><a href="https://wikieden.github.io/ai-books/" style="position:fixed;right:12px;bottom:12px;z-index:99;padding:4px 10px;border-radius:14px;background:rgba(127,127,127,.18);color:inherit;font:13px/1.6 system-ui,sans-serif;text-decoration:none">← 全部讲义书</a>
+</body></html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>朴素贝叶斯</title><link rel="stylesheet" href="anim.css">
+<style>svg text.cap{font-size:15px;font-weight:500}svg text.num{font-size:15px;font-weight:600}svg text.s{font-size:12px}</style></head>
+<body><main>
+<h1>16 · 朴素贝叶斯：每个词往“垃圾”或“正常”推一把</h1>
+<p class="sub">一图流静态图：<a href="../figures/16-naive-bayes.png">16-naive-bayes.png</a>（返回目录）。勾选新邮件里出现了哪些词。每个词（出现或不出现）贡献一项对数几率 log P(词|垃圾)/P(词|正常)，红色往垃圾推、蓝色往正常推；全部加起来再过 sigmoid 就是 P(垃圾 | 邮件)。</p>
+<div class="panel"><svg id="sv" viewBox="0 0 680 360"></svg></div>
+<div class="row"><button id="play">▶ 播放</button><button id="step">→ 单步</button><button id="reset">↺ 从头开始</button></div>
+<div class="row"><label><input type="checkbox" id="w0"> 免费</label><label><input type="checkbox" id="w1"> 中奖</label><label><input type="checkbox" id="w2"> 会议</label><label><input type="checkbox" id="w3"> 报告</label></div>
+<p class="note">看点：① 什么都不勾，“不含中奖”“不含免费”反而把分数往正常拉；② 勾上“免费”“中奖”，概率接近 1；③ 再勾上“会议”，被拉回来一大截——每个词独立地加减，这就是“朴素”的意思。</p>
+</main>
+<script src="anim.js"></script>
+<script>
+const sv=$('sv');
+function R(x,y,w,h,col,op){return el('rect',{x,y,width:Math.max(w,1),height:Math.max(h,1),rx:3,fill:col,opacity:op??.75},sv)}
+function T(s,x,y,a,c){return txt(s,{x,y,'text-anchor':a||'start',class:c||'m'},sv)}
+function C(x,y,r,col,op){return el('circle',{cx:x,cy:y,r,fill:col,opacity:op??.8},sv)}
+function L(x1,y1,x2,y2,col,w,dash){return el('line',{x1,y1,x2,y2,stroke:col,'stroke-width':w||1.5,'stroke-dasharray':dash||''},sv)}
+function P(pts,col,w,dash){return el('polyline',{points:pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' '),fill:'none',stroke:col,'stroke-width':w||2,'stroke-dasharray':dash||'','stroke-linejoin':'round'},sv)}
+function AR(x1,y1,x2,y2,col,w){L(x1,y1,x2,y2,col,w||1.8);const a=Math.atan2(y2-y1,x2-x1),h=7;el('polygon',{points:[[x2,y2],[x2-h*Math.cos(a-0.45),y2-h*Math.sin(a-0.45)],[x2-h*Math.cos(a+0.45),y2-h*Math.sin(a+0.45)]].map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' '),fill:col},sv)}
+function cap(s){T(s,340,24,'middle','cap')}
+function PM(x0,y0,w,h,xr,yr){return (x,y)=>[x0+(x-xr[0])/(xr[1]-xr[0])*w,y0+h-(y-yr[0])/(yr[1]-yr[0])*h]}
+function CL(m,x0,y0,w,h){return (a,b)=>{const q=m(a,b);return[Math.min(Math.max(q[0],x0),x0+w),Math.min(Math.max(q[1],y0),y0+h)]}}
+function frame(x0,y0,w,h){el('rect',{x:x0,y:y0,width:w,height:h,fill:'none',stroke:'var(--line)','stroke-width':1},sv)}
+const BETA=[],AB=[];{let a=1;for(let i=0;i<1000;i++){const b=1e-4+(0.02-1e-4)*i/999;BETA.push(b);a*=1-b;AB.push(a)}}
+const abar=t=>t<=0?1:AB[Math.min(Math.round(t),1000)-1];
+function spiral(n,s){seed(s||5);const p=[];for(let i=0;i<n;i++){const th=1.5*Math.PI*(1+2*rnd());p.push([th*Math.cos(th)/10,th*Math.sin(th)/10])}return p}
+function noise(n,s){seed(s||9);const p=[];for(let i=0;i<n;i++)p.push([gauss(),gauss()]);return p}
+const MEMO={};function memo(k,f){if(!(k in MEMO))MEMO[k]=f();return MEMO[k]}
+const GET=ids=>ids.map(i=>{const e=$(i);return e.type==='checkbox'?+e.checked:+e.value});
+function SET(ids,v){ids.forEach((i,k)=>{const e=$(i);if(e.type==='checkbox')e.checked=!!v[k];else e.value=v[k];const o=$(i+'v');if(o)o.textContent=(+v[k]).toString()})}
+const GOOD='var(--good)',BAD='var(--bad)',ACC='var(--accent)',WARM='var(--warm)',PUR='var(--purple)',TEAL='var(--teal)',MUT='var(--muted)',LINE='var(--line)',TXT='var(--text)',AMB='var(--amber)';
+function BX(x,y,w,h,s,col,op,cls){R(x,y,w,h,col,op??.35);if(s!==''&&s!=null)T(String(s),x+w/2,y+h/2+5,'middle',cls||'m')}
+function ND(x,y,s,col,op,r){r=r||16;C(x,y,r,col,op??.3);el('circle',{cx:x,cy:y,r,fill:'none',stroke:col,'stroke-width':1.6},sv);T(String(s),x,y+5,'middle','m')}
+function EDGE(x1,y1,x2,y2,col,w,r){r=r||16;const d=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/d,uy=(y2-y1)/d;L(x1+ux*r,y1+uy*r,x2-ux*r,y2-uy*r,col||LINE,w||1.5)}
+function ARE(x1,y1,x2,y2,col,w,r){r=r||16;const d=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/d,uy=(y2-y1)/d;AR(x1+ux*r,y1+uy*r,x2-ux*r,y2-uy*r,col||LINE,w)}
+function AXES(x0,y0,w,h){L(x0,y0+h,x0+w,y0+h,TXT,1);L(x0,y0,x0,y0+h,TXT,1)}
+function STEPS(n){$('st').max=n-1;return [...Array(n).keys()].map(i=>[i])}
+const NW=['免费','中奖','会议','报告'],CS=[24,16,2,4],CH=[3,1,30,24];const ps=CS.map(c=>(c+1)/42),ph=CH.map(c=>(c+1)/62);
+const IDS=['w0','w1','w2','w3'],F=[[0,0,0,0],[1,0,0,0],[1,1,0,0],[1,1,1,0],[1,0,1,0],[0,0,1,1],[1,1,1,1]];
+function render(...w){w=w.map(v=>+v);const items=[['先验 40 : 60',Math.log(40/60)]];NW.forEach((nm,i)=>items.push([w[i]?`含“${nm}”`:`不含“${nm}”`,w[i]?Math.log(ps[i]/ph[i]):Math.log((1-ps[i])/(1-ph[i]))]));
+ const tot=items.reduce((a,b)=>a+b[1],0);items.push(['合计',tot]);const zx=330,sc=45;L(zx,55,zx,55+items.length*36,TXT,1);
+ items.forEach(([lab,v],i)=>{const y=60+i*36;T(lab,zx-180,y+18,'start','m');R(v>0?zx:zx+v*sc,y+4,Math.abs(v)*sc,22,v>0?BAD:ACC,lab==='合计'?.9:.55);T((v>0?'+':'')+v.toFixed(2),v>0?zx+v*sc+6:zx+v*sc-6,y+20,v>0?'start':'end','s')});
+ const p=1/(1+Math.exp(-tot));T(`P(垃圾 | 邮件) = σ(${tot.toFixed(2)}) = ${(p*100).toFixed(1)}%`,30,340,'start','num');R(450,322,200,20,LINE,.5);R(450,322,200*p,20,p>.5?BAD:ACC,.85);T('判为'+(p>.5?'垃圾':'正常'),660,337,'end','m');
+ cap('朴素贝叶斯：对数几率一项项相加')}
+let k=0,custom=null;
+function draw(){clear(sv);const v=custom||F[k];SET(IDS,v);render(...v)}
+function reset(){k=0;custom=null;draw()}
+function next(){if(custom!==null){custom=null;draw();return true}if(k>=F.length-1)return false;k++;draw();return true}
+IDS.forEach(i=>{const e=$(i);const f=()=>{ANIM.stop();custom=GET(IDS);draw()};e.oninput=f;e.onchange=f});
+setupPlayer({captureSeed:1,reset,next},1600);
+</script><a href="https://wikieden.github.io/ai-books/" style="position:fixed;right:12px;bottom:12px;z-index:99;padding:4px 10px;border-radius:14px;background:rgba(127,127,127,.18);color:inherit;font:13px/1.6 system-ui,sans-serif;text-decoration:none">← 全部讲义书</a>
+</body></html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>并查集</title><link rel="stylesheet" href="anim.css">
+<style>svg text.cap{font-size:15px;font-weight:500}svg text.num{font-size:15px;font-weight:600}svg text.s{font-size:12px}</style></head>
+<body><main>
+<h1>08 · 并查集：合并就是挂根，查找顺手压平</h1>
+<p class="sub">一图流静态图：<a href="../figures/08-union-find.png">08-union-find.png</a>（返回目录）。箭头指向父亲，绿色是根（每个根代表一组）。按顺序做 7 次合并：秩（树高上界）小的根挂到大的下面；最后 find(7) 沿路走到根，并把路上的点直接挂到根上（路径压缩）。</p>
+<div class="panel"><svg id="sv" viewBox="0 0 680 360"></svg></div>
+<div class="row"><button id="play">▶ 播放</button><button id="step">→ 单步</button><button id="reset">↺ 从头开始</button></div>
+<div class="row"><label for="st">第几步</label><input type="range" id="st" min="0" max="8" step="1" value="0"><span id="stv">0</span></div>
+<p class="note">看点：① 前 4 次合并得到 4 棵两层的树；② 两棵一样高的树合并，树高才加 1，所以 8 个点最多 3 层；③ find(7) 之后 7 和 6 直接指向根 0，下次再查只要一步。</p>
+</main>
+<script src="anim.js"></script>
+<script>
+const sv=$('sv');
+function R(x,y,w,h,col,op){return el('rect',{x,y,width:Math.max(w,1),height:Math.max(h,1),rx:3,fill:col,opacity:op??.75},sv)}
+function T(s,x,y,a,c){return txt(s,{x,y,'text-anchor':a||'start',class:c||'m'},sv)}
+function C(x,y,r,col,op){return el('circle',{cx:x,cy:y,r,fill:col,opacity:op??.8},sv)}
+function L(x1,y1,x2,y2,col,w,dash){return el('line',{x1,y1,x2,y2,stroke:col,'stroke-width':w||1.5,'stroke-dasharray':dash||''},sv)}
+function P(pts,col,w,dash){return el('polyline',{points:pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' '),fill:'none',stroke:col,'stroke-width':w||2,'stroke-dasharray':dash||'','stroke-linejoin':'round'},sv)}
+function AR(x1,y1,x2,y2,col,w){L(x1,y1,x2,y2,col,w||1.8);const a=Math.atan2(y2-y1,x2-x1),h=7;el('polygon',{points:[[x2,y2],[x2-h*Math.cos(a-0.45),y2-h*Math.sin(a-0.45)],[x2-h*Math.cos(a+0.45),y2-h*Math.sin(a+0.45)]].map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' '),fill:col},sv)}
+function cap(s){T(s,340,24,'middle','cap')}
+function PM(x0,y0,w,h,xr,yr){return (x,y)=>[x0+(x-xr[0])/(xr[1]-xr[0])*w,y0+h-(y-yr[0])/(yr[1]-yr[0])*h]}
+function CL(m,x0,y0,w,h){return (a,b)=>{const q=m(a,b);return[Math.min(Math.max(q[0],x0),x0+w),Math.min(Math.max(q[1],y0),y0+h)]}}
+function frame(x0,y0,w,h){el('rect',{x:x0,y:y0,width:w,height:h,fill:'none',stroke:'var(--line)','stroke-width':1},sv)}
+const BETA=[],AB=[];{let a=1;for(let i=0;i<1000;i++){const b=1e-4+(0.02-1e-4)*i/999;BETA.push(b);a*=1-b;AB.push(a)}}
+const abar=t=>t<=0?1:AB[Math.min(Math.round(t),1000)-1];
+function spiral(n,s){seed(s||5);const p=[];for(let i=0;i<n;i++){const th=1.5*Math.PI*(1+2*rnd());p.push([th*Math.cos(th)/10,th*Math.sin(th)/10])}return p}
+function noise(n,s){seed(s||9);const p=[];for(let i=0;i<n;i++)p.push([gauss(),gauss()]);return p}
+const MEMO={};function memo(k,f){if(!(k in MEMO))MEMO[k]=f();return MEMO[k]}
+const GET=ids=>ids.map(i=>{const e=$(i);return e.type==='checkbox'?+e.checked:+e.value});
+function SET(ids,v){ids.forEach((i,k)=>{const e=$(i);if(e.type==='checkbox')e.checked=!!v[k];else e.value=v[k];const o=$(i+'v');if(o)o.textContent=(+v[k]).toString()})}
+const GOOD='var(--good)',BAD='var(--bad)',ACC='var(--accent)',WARM='var(--warm)',PUR='var(--purple)',TEAL='var(--teal)',MUT='var(--muted)',LINE='var(--line)',TXT='var(--text)',AMB='var(--amber)';
+function BX(x,y,w,h,s,col,op,cls){R(x,y,w,h,col,op??.35);if(s!==''&&s!=null)T(String(s),x+w/2,y+h/2+5,'middle',cls||'m')}
+function ND(x,y,s,col,op,r){r=r||16;C(x,y,r,col,op??.3);el('circle',{cx:x,cy:y,r,fill:'none',stroke:col,'stroke-width':1.6},sv);T(String(s),x,y+5,'middle','m')}
+function EDGE(x1,y1,x2,y2,col,w,r){r=r||16;const d=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/d,uy=(y2-y1)/d;L(x1+ux*r,y1+uy*r,x2-ux*r,y2-uy*r,col||LINE,w||1.5)}
+function ARE(x1,y1,x2,y2,col,w,r){r=r||16;const d=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/d,uy=(y2-y1)/d;AR(x1+ux*r,y1+uy*r,x2-ux*r,y2-uy*r,col||LINE,w)}
+function AXES(x0,y0,w,h){L(x0,y0+h,x0+w,y0+h,TXT,1);L(x0,y0,x0,y0+h,TXT,1)}
+function STEPS(n){$('st').max=n-1;return [...Array(n).keys()].map(i=>[i])}
+const UOPS=[[0,1],[2,3],[4,5],[6,7],[0,2],[4,6],[0,4],['find',7]];const US=[];
+(function(){const par=[0,1,2,3,4,5,6,7],rank=[0,0,0,0,0,0,0,0];const find0=u=>{while(par[u]!==u)u=par[u];return u};US.push({par:par.slice(),hl:[],m:'开始：每个元素自成一组'});
+ UOPS.forEach(op=>{if(op[0]==='find'){const u0=op[1];let u=u0;const path=[];while(par[u]!==u){path.push(u);u=par[u]}path.forEach(v=>par[v]=u);US.push({par:par.slice(),hl:path,m:`find(${u0})：路过 ${path.join(' → ')} 到根 ${u}，把它们都直接挂到 ${u}`});return}
+  let ra=find0(op[0]),rb=find0(op[1]);if(rank[ra]<rank[rb])[ra,rb]=[rb,ra];par[rb]=ra;const eq=rank[ra]===rank[rb];if(eq)rank[ra]++;
+  US.push({par:par.slice(),hl:[rb],m:`union(${op[0]}, ${op[1]})：根 ${rb} 挂到根 ${ra} 下${eq?`（两棵一样高，${ra} 的秩 +1 → ${rank[ra]}）`:'（矮的挂高的）'}`})})})();
+const IDS=['st'],F=STEPS(US.length);
+function render(st){st=Math.min(+st,US.length-1);const s=US[st],par=s.par,kids={};for(let i=0;i<8;i++)kids[i]=[];for(let i=0;i<8;i++)if(par[i]!==i)kids[par[i]].push(i);
+ const wid=u=>Math.max(1,kids[u].reduce((a,c)=>a+wid(c),0));const pos={};const place=(u,x,d)=>{pos[u]=[x+wid(u)*35,90+d*70];let xx=x;kids[u].forEach(c=>{place(c,xx,d+1);xx+=wid(c)*70})};
+ let xx=40;for(let i=0;i<8;i++)if(par[i]===i){place(i,xx,0);xx+=wid(i)*70+10}
+ for(let i=0;i<8;i++)if(par[i]!==i)ARE(...pos[i],...pos[par[i]],s.hl.includes(i)?WARM:MUT,s.hl.includes(i)?2.4:1.5,18);
+ for(let i=0;i<8;i++)ND(...pos[i],i,par[i]===i?GOOD:(s.hl.includes(i)?WARM:ACC),.3,18);
+ T('parent = ['+par.join(', ')+']',30,335,'start','num');T(s.m,30,56,'start','m');cap(`并查集：第 ${st+1} / ${US.length} 步`)}
+let k=0,custom=null;
+function draw(){clear(sv);const v=custom||F[k];SET(IDS,v);render(...v)}
+function reset(){k=0;custom=null;draw()}
+function next(){if(custom!==null){custom=null;draw();return true}if(k>=F.length-1)return false;k++;draw();return true}
+IDS.forEach(i=>{const e=$(i);const f=()=>{ANIM.stop();custom=GET(IDS);draw()};e.oninput=f;e.onchange=f});
+setupPlayer({captureSeed:1,reset,next},1600);
+</script><a href="https://wikieden.github.io/ai-books/" style="position:fixed;right:12px;bottom:12px;z-index:99;padding:4px 10px;border-radius:14px;background:rgba(127,127,127,.18);color:inherit;font:13px/1.6 system-ui,sans-serif;text-decoration:none">← 全部讲义书</a>
+</body></html>

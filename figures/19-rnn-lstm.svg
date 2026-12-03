@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="756" viewBox="0 0 1120 756">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">循环网络 RNN 与 LSTM</text>
+<text x="16.0" y="746.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">梯度曲线是示意：每回传一步，RNN 乘一个 |W·tanh&#x27;| ≈ 0.6 的系数，LSTM 沿细胞状态乘遗忘门 f ≈ 0.95。</text>
+<text x="16.0" y="54.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="bold">RNN：同一个单元按时间展开，隐状态把过去带到现在；LSTM：加一条&quot;传送带&quot;和三个门，记得更久</text>
+<text x="16.0" y="79.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#2563eb" text-anchor="start" font-weight="bold">核心思想</text>
+<rect x="16.0" y="85.0" width="350.0" height="140.9" rx="7" fill="#e0ecff" stroke="#2563eb" stroke-width="1" opacity="1"/>
+<text x="27.0" y="102.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">RNN（Recurrent Neural Network：循环 / 神经 /</text>
+<text x="27.0" y="120.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">网络）每步把当前输入和上一步的隐状态 h 混合成新的</text>
+<text x="27.0" y="138.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">h，权重各步共享。问题是反向传播要穿过每一步，梯度</text>
+<text x="27.0" y="156.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">连乘很多个小于 1 的数会消失（大于 1 会爆炸），学</text>
+<text x="27.0" y="175.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">不到长距离依赖。LSTM（Long Short-Term Memory：</text>
+<text x="27.0" y="193.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">长 / 短期 / 记忆）多了细胞状态 c，它只做&quot;乘遗忘门</text>
+<text x="27.0" y="211.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">+ 加新内容&quot;，梯度能沿着它几乎不衰减地传回去。</text>
+<text x="16.0" y="248.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="start" font-weight="bold">步骤</text>
+<circle cx="26.0" cy="265.9" r="9" fill="#2563eb" stroke="none" stroke-width="1.4"/>
+<text x="26.0" y="269.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">1</text>
+<text x="42.0" y="269.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">RNN：hₜ = tanh(W·hₜ₋₁ + U·xₜ + b)，输出 yₜ</text>
+<text x="42.0" y="287.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">由 hₜ 算</text>
+<circle cx="26.0" cy="307.9" r="9" fill="#2563eb" stroke="none" stroke-width="1.4"/>
+<text x="26.0" y="311.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">2</text>
+<text x="42.0" y="311.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">LSTM 遗忘门 f：c 里旧内容留多少（0 全忘，1 全留）</text>
+<circle cx="26.0" cy="331.9" r="9" fill="#2563eb" stroke="none" stroke-width="1.4"/>
+<text x="26.0" y="335.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">3</text>
+<text x="42.0" y="335.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">输入门 i 和候选 c̃：写进多少新内容</text>
+<circle cx="26.0" cy="355.9" r="9" fill="#2563eb" stroke="none" stroke-width="1.4"/>
+<text x="26.0" y="359.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">4</text>
+<text x="42.0" y="359.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">输出门 o：hₜ = o ⊙ tanh(cₜ)，对外暴露多少</text>
+<text x="16.0" y="387.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#6b7280" text-anchor="start" font-weight="bold">公式 / 伪代码</text>
+<rect x="16.0" y="393.9" width="350.0" height="126.5" rx="7" fill="#f3f4f6" stroke="#6b7280" stroke-width="1" opacity="1"/>
+<text x="27.0" y="411.4" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">fₜ = σ(W_f[hₜ₋₁, xₜ] + b_f)</text>
+<text x="27.0" y="430.1" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">iₜ = σ(W_i[hₜ₋₁, xₜ] + b_i)</text>
+<text x="27.0" y="448.9" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">c̃ₜ = tanh(W_c[hₜ₋₁, xₜ] + b_c)</text>
+<text x="27.0" y="467.6" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">cₜ = fₜ ⊙ cₜ₋₁ + iₜ ⊙ c̃ₜ</text>
+<text x="27.0" y="486.4" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">oₜ = σ(W_o[hₜ₋₁, xₜ] + b_o)</text>
+<text x="27.0" y="505.1" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">hₜ = oₜ ⊙ tanh(cₜ)</text>
+<text x="16.0" y="543.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#16a34a" text-anchor="start" font-weight="bold">复杂度</text>
+<rect x="16.0" y="549.4" width="350.0" height="68.4" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1" opacity="1"/>
+<text x="27.0" y="566.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">每步 O(d²)，但各步必须串行，长序列训练慢——这正是</text>
+<text x="27.0" y="585.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">Transformer（第 20 张）用 attention 取代它的原</text>
+<text x="27.0" y="603.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">因。</text>
+<text x="16.0" y="640.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#dc2626" text-anchor="start" font-weight="bold">易错点</text>
+<rect x="16.0" y="646.8" width="350.0" height="68.4" rx="7" fill="#fee2e2" stroke="#dc2626" stroke-width="1" opacity="1"/>
+<text x="27.0" y="664.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">梯度爆炸要梯度裁剪（clip_grad_norm_）。遗忘门偏</text>
+<text x="27.0" y="682.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">置初始化成 1 左右，开头别忘太快。⊙ 是逐元素相乘不</text>
+<text x="27.0" y="700.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="normal">是矩阵乘。GRU 是把 LSTM 简化成两个门的版本。</text>
+<line x1="370.0" y1="66.0" x2="370.0" y2="726.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="388.0" y="78.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="start" font-weight="bold">RNN 按时间展开：同一个单元（同一组权重）用了 4 次</text>
+<rect x="418.0" y="140.0" width="80.0" height="50.0" rx="8" fill="#e0ecff" stroke="#2563eb" stroke-width="1.4" opacity="1"/>
+<text x="458.0" y="168.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">RNN</text>
+<text x="458.0" y="228.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">x₁</text>
+<line x1="458.0" y1="215.0" x2="458.0" y2="192.0" stroke="#6b7280" stroke-width="1.6"/>
+<polygon points="458.0,192.0 462.2,199.9 453.8,199.9" fill="#6b7280" stroke="#6b7280" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="458.0" y1="140.0" x2="458.0" y2="114.0" stroke="#6b7280" stroke-width="1.6"/>
+<polygon points="458.0,114.0 462.2,121.9 453.8,121.9" fill="#6b7280" stroke="#6b7280" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="458.0" y="108.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">y₁</text>
+<line x1="498.0" y1="165.0" x2="568.0" y2="165.0" stroke="#2563eb" stroke-width="2"/>
+<polygon points="568.0,165.0 560.1,169.2 560.1,160.8" fill="#2563eb" stroke="#2563eb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="522.3" y="147.5" width="21.3" height="16.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="533.0" y="159.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#2563eb" text-anchor="middle" font-weight="normal">h₁</text>
+<rect x="568.0" y="140.0" width="80.0" height="50.0" rx="8" fill="#e0ecff" stroke="#2563eb" stroke-width="1.4" opacity="1"/>
+<text x="608.0" y="168.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">RNN</text>
+<text x="608.0" y="228.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">x₂</text>
+<line x1="608.0" y1="215.0" x2="608.0" y2="192.0" stroke="#6b7280" stroke-width="1.6"/>
+<polygon points="608.0,192.0 612.2,199.9 603.8,199.9" fill="#6b7280" stroke="#6b7280" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="608.0" y1="140.0" x2="608.0" y2="114.0" stroke="#6b7280" stroke-width="1.6"/>
+<polygon points="608.0,114.0 612.2,121.9 603.8,121.9" fill="#6b7280" stroke="#6b7280" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="608.0" y="108.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">y₂</text>
+<line x1="648.0" y1="165.0" x2="718.0" y2="165.0" stroke="#2563eb" stroke-width="2"/>
+<polygon points="718.0,165.0 710.1,169.2 710.1,160.8" fill="#2563eb" stroke="#2563eb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="672.3" y="147.5" width="21.3" height="16.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="683.0" y="159.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#2563eb" text-anchor="middle" font-weight="normal">h₂</text>
+<rect x="718.0" y="140.0" width="80.0" height="50.0" rx="8" fill="#e0ecff" stroke="#2563eb" stroke-width="1.4" opacity="1"/>
+<text x="758.0" y="168.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">RNN</text>
+<text x="758.0" y="228.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">x₃</text>
+<line x1="758.0" y1="215.0" x2="758.0" y2="192.0" stroke="#6b7280" stroke-width="1.6"/>
+<polygon points="758.0,192.0 762.2,199.9 753.8,199.9" fill="#6b7280" stroke="#6b7280" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="758.0" y1="140.0" x2="758.0" y2="114.0" stroke="#6b7280" stroke-width="1.6"/>
+<polygon points="758.0,114.0 762.2,121.9 753.8,121.9" fill="#6b7280" stroke="#6b7280" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="758.0" y="108.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">y₃</text>
+<line x1="798.0" y1="165.0" x2="868.0" y2="165.0" stroke="#2563eb" stroke-width="2"/>
+<polygon points="868.0,165.0 860.1,169.2 860.1,160.8" fill="#2563eb" stroke="#2563eb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="822.3" y="147.5" width="21.3" height="16.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="833.0" y="159.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#2563eb" text-anchor="middle" font-weight="normal">h₃</text>
+<rect x="868.0" y="140.0" width="80.0" height="50.0" rx="8" fill="#e0ecff" stroke="#2563eb" stroke-width="1.4" opacity="1"/>
+<text x="908.0" y="168.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">RNN</text>
+<text x="908.0" y="228.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">x₄</text>
+<line x1="908.0" y1="215.0" x2="908.0" y2="192.0" stroke="#6b7280" stroke-width="1.6"/>
+<polygon points="908.0,192.0 912.2,199.9 903.8,199.9" fill="#6b7280" stroke="#6b7280" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="908.0" y1="140.0" x2="908.0" y2="114.0" stroke="#6b7280" stroke-width="1.6"/>
+<polygon points="908.0,114.0 912.2,121.9 903.8,121.9" fill="#6b7280" stroke="#6b7280" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="908.0" y="108.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">y₄</text>
+<line x1="988.0" y1="165.0" x2="1038.0" y2="165.0" stroke="#2563eb" stroke-width="2"/>
+<polygon points="1038.0,165.0 1030.1,169.2 1030.1,160.8" fill="#2563eb" stroke="#2563eb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="1048.0" y="170.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="16" fill="#1f2937" text-anchor="start" font-weight="normal">…</text>
+<text x="388.0" y="270.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="start" font-weight="bold">LSTM 单元：上面一条细胞状态 c（传送带），下面三个门控制读写</text>
+<line x1="408.0" y1="310.0" x2="1008.0" y2="310.0" stroke="#ea580c" stroke-width="3"/>
+<polygon points="1008.0,310.0 1000.1,314.2 1000.1,305.8" fill="#ea580c" stroke="#ea580c" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="408.0" y="302.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#ea580c" text-anchor="start" font-weight="bold">cₜ₋₁</text>
+<text x="1008.0" y="302.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#ea580c" text-anchor="end" font-weight="bold">cₜ</text>
+<circle cx="538.0" cy="310.0" r="18" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="538.0" y="314.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold"></text>
+<text x="538.0" y="315.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="bold">×</text>
+<rect x="468.0" y="370.0" width="140.0" height="44.0" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" opacity="1"/>
+<text x="538.0" y="395.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="bold">遗忘门 f = σ(…)</text>
+<line x1="538.0" y1="370.0" x2="538.0" y2="330.0" stroke="#dc2626" stroke-width="1.6"/>
+<polygon points="538.0,330.0 542.2,337.9 533.8,337.9" fill="#dc2626" stroke="#dc2626" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<circle cx="708.0" cy="310.0" r="18" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+<text x="708.0" y="314.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold"></text>
+<text x="708.0" y="315.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="bold">+</text>
+<rect x="638.0" y="370.0" width="140.0" height="44.0" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4" opacity="1"/>
+<text x="708.0" y="395.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="bold">输入门 i、候选 c̃</text>
+<line x1="708.0" y1="370.0" x2="708.0" y2="330.0" stroke="#16a34a" stroke-width="1.6"/>
+<polygon points="708.0,330.0 712.2,337.9 703.8,337.9" fill="#16a34a" stroke="#16a34a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<circle cx="878.0" cy="310.0" r="18" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="878.0" y="314.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold"></text>
+<text x="878.0" y="315.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="bold">tanh</text>
+<rect x="808.0" y="370.0" width="140.0" height="44.0" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4" opacity="1"/>
+<text x="878.0" y="395.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="bold">输出门 o</text>
+<line x1="878.0" y1="370.0" x2="878.0" y2="330.0" stroke="#7c3aed" stroke-width="1.6"/>
+<polygon points="878.0,330.0 882.2,337.9 873.8,337.9" fill="#7c3aed" stroke="#7c3aed" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="408.0" y1="445.0" x2="1008.0" y2="445.0" stroke="#2563eb" stroke-width="2"/>
+<polygon points="1008.0,445.0 1000.1,449.2 1000.1,440.8" fill="#2563eb" stroke="#2563eb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="408.0" y="465.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#2563eb" text-anchor="start" font-weight="normal">[hₜ₋₁, xₜ] 送进每个门</text>
+<line x1="538.0" y1="445.0" x2="538.0" y2="415.0" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="708.0" y1="445.0" x2="708.0" y2="415.0" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="878.0" y1="445.0" x2="878.0" y2="415.0" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="3 3"/>
+<text x="1008.0" y="465.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#7c3aed" text-anchor="end" font-weight="normal">hₜ = o ⊙ tanh(cₜ)</text>
+<text x="388.0" y="510.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="start" font-weight="bold">梯度往回传 k 步还剩多少（示意）</text>
+<line x1="448.0" y1="684.0" x2="868.0" y2="684.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="442.0" y="688.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">-12</text>
+<line x1="448.0" y1="636.0" x2="868.0" y2="636.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="442.0" y="640.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">-8</text>
+<line x1="448.0" y1="588.0" x2="868.0" y2="588.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="442.0" y="592.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">-4</text>
+<line x1="448.0" y1="540.0" x2="868.0" y2="540.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="442.0" y="544.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">0</text>
+<line x1="448.0" y1="534.0" x2="448.0" y2="684.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="448.0" y="699.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">0</text>
+<line x1="532.0" y1="534.0" x2="532.0" y2="684.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="532.0" y="699.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">10</text>
+<line x1="616.0" y1="534.0" x2="616.0" y2="684.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="616.0" y="699.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">20</text>
+<line x1="700.0" y1="534.0" x2="700.0" y2="684.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="700.0" y="699.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">30</text>
+<line x1="784.0" y1="534.0" x2="784.0" y2="684.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="784.0" y="699.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">40</text>
+<line x1="868.0" y1="534.0" x2="868.0" y2="684.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="868.0" y="699.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">50</text>
+<line x1="448.0" y1="684.0" x2="868.0" y2="684.0" stroke="#1f2937" stroke-width="1.3"/>
+<line x1="448.0" y1="534.0" x2="448.0" y2="684.0" stroke="#1f2937" stroke-width="1.3"/>
+<text x="658.0" y="716.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">往回传了几步 k</text>
+<text transform="translate(408.0,609.0) rotate(-90)" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle">log₁₀ 剩下的比例</text>
+<polyline points="448.0,540.0 456.4,542.7 464.8,545.3 473.2,548.0 481.6,550.6 490.0,553.3 498.4,556.0 506.8,558.6 515.2,561.3 523.6,564.0 532.0,566.6 540.4,569.3 548.8,571.9 557.2,574.6 565.6,577.3 574.0,579.9 582.4,582.6 590.8,585.3 599.2,587.9 607.6,590.6 616.0,593.2 624.4,595.9 632.8,598.6 641.2,601.2 649.6,603.9 658.0,606.6 666.4,609.2 674.8,611.9 683.2,614.5 691.6,617.2 700.0,619.9 708.4,622.5 716.8,625.2 725.2,627.9 733.6,630.5 742.0,633.2 750.4,635.8 758.8,638.5 767.2,641.2 775.6,643.8 784.0,646.5 792.4,649.1 800.8,651.8 809.2,654.5 817.6,657.1 826.0,659.8 834.4,662.5 842.8,665.1 851.2,667.8 859.6,670.4 868.0,673.1" fill="none" stroke="#dc2626" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<polyline points="448.0,540.0 456.4,540.3 464.8,540.5 473.2,540.8 481.6,541.1 490.0,541.3 498.4,541.6 506.8,541.9 515.2,542.1 523.6,542.4 532.0,542.7 540.4,542.9 548.8,543.2 557.2,543.5 565.6,543.7 574.0,544.0 582.4,544.3 590.8,544.5 599.2,544.8 607.6,545.1 616.0,545.3 624.4,545.6 632.8,545.9 641.2,546.1 649.6,546.4 658.0,546.7 666.4,547.0 674.8,547.2 683.2,547.5 691.6,547.8 700.0,548.0 708.4,548.3 716.8,548.6 725.2,548.8 733.6,549.1 742.0,549.4 750.4,549.6 758.8,549.9 767.2,550.2 775.6,550.4 784.0,550.7 792.4,551.0 800.8,551.2 809.2,551.5 817.6,551.8 826.0,552.0 834.4,552.3 842.8,552.6 851.2,552.8 859.6,553.1 868.0,553.4" fill="none" stroke="#ea580c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="908.0" y1="566.0" x2="930.0" y2="566.0" stroke="#dc2626" stroke-width="2.5"/>
+<text x="936.0" y="570.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">RNN：0.6ᵏ，k=50 时 8e-12</text>
+<line x1="908.0" y1="588.0" x2="930.0" y2="588.0" stroke="#ea580c" stroke-width="2.5"/>
+<text x="936.0" y="592.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">LSTM：0.95ᵏ，k=50 时 0.08</text>
+</svg>
